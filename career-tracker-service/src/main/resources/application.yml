@@ -1,0 +1,24 @@
+server:
+  port: ${TRACKER_PORT:8082}
+
+spring:
+  application:
+    name: career-tracker-service
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/career_tracker_db}
+      auto-index-creation: true
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:}
+    url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
+    model: ${GEMINI_MODEL:gemini-1.5-flash}
+
+logging:
+  level:
+    com.smarttracker.tracker: DEBUG
+    org.springframework.data.mongodb: INFO

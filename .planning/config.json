@@ -1,0 +1,11 @@
+{
+  "mode": "standard",
+  "project_name": "Smart Career Application Tracker",
+  "version": "1.0.0-mvp",
+  "created_at": "2026-11-20T21:52:30+05:30",
+  "workflow": {
+    "auto_commit": true,
+    "verify_phases": true,
+    "enforce_jwt_isolation": true
+  }
+}

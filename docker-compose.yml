@@ -1,0 +1,121 @@
+version: '3.8'
+
+services:
+  # ==============================================================================
+  # 1. MySQL Database (AuthService)
+  # ==============================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: smarttracker-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: career_auth_db
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - smarttracker-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ==============================================================================
+  # 2. MongoDB Database (CareerTrackerService)
+  # ==============================================================================
+  mongodb:
+    image: mongo:7.0
+    container_name: smarttracker-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - smarttracker-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ==============================================================================
+  # 3. AuthService (Spring Boot 3.3.5 / Java 17)
+  # ==============================================================================
+  auth-service:
+    build:
+      context: ./auth-service
+      dockerfile: Dockerfile
+    container_name: smarttracker-auth-service
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/career_auth_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      JWT_EXPIRATION_MS: 86400000
+    ports:
+      - "8081:8081"
+    networks:
+      - smarttracker-net
+
+  # ==============================================================================
+  # 4. CareerTrackerService (Spring Boot 3.3.5 / Java 17 / Gemini AI)
+  # ==============================================================================
+  career-tracker-service:
+    build:
+      context: ./career-tracker-service
+      dockerfile: Dockerfile
+    container_name: smarttracker-career-tracker-service
+    restart: always
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      PORT: 8082
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/career_tracker_db
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "8082:8082"
+    networks:
+      - smarttracker-net
+
+  # ==============================================================================
+  # 5. Frontend Client (React 18 + Vite + Nginx)
+  # ==============================================================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_AUTH_API_URL: http://localhost:8081
+        VITE_TRACKER_API_URL: http://localhost:8082
+    container_name: smarttracker-frontend
+    restart: always
+    depends_on:
+      - auth-service
+      - career-tracker-service
+    ports:
+      - "5173:80"
+    networks:
+      - smarttracker-net
+
+networks:
+  smarttracker-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+  mongodb_data:
+    driver: local
