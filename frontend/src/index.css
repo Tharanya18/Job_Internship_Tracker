@@ -3,5 +3,40 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --color-canvas: 244 244 245; /* zinc-100 */
+  --color-surface: 255 255 255;
+  --color-ink: 24 24 27; /* zinc-900 */
+  --color-muted: 113 113 122; /* zinc-500 */
+  --color-subtle: 161 161 170; /* zinc-400 */
+  --color-line: 228 228 231; /* zinc-200 */
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-modal: 1.25rem;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, Segoe UI, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased min-h-screen;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-surface;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

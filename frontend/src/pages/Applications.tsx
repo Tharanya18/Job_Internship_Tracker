@@ -226,8 +226,8 @@ export const Applications: React.FC = () => {
         </div>
       ) : viewMode === 'table' ? (
         /* Table View */
-        <div className="bg-white rounded-2xl shadow-xs border border-gray-200 overflow-hidden">
-          <div className="overflow-x-auto">
+        <div className="bg-white rounded-2xl shadow-xs border border-gray-200">
+          <div className="overflow-x-auto min-h-[320px]">
             <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
               <thead className="bg-gray-50 text-gray-500 font-semibold text-xs uppercase tracking-wider">
                 <tr>
