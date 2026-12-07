@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reminders &amp; Alerts — Smart Career Tracker</title>
+<!-- Inter Font Family -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with forms & container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style data-purpose="typography-and-base">
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f5;
+      color: #18181b;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+<style data-purpose="custom-card-accents">
+    /* Subtle left rose accent bar for overdue reminder cards */
+    .reminder-card-overdue {
+      border-left: 3px solid #f43f5e;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f4f4f5] text-zinc-900 antialiased">
+<div class="flex min-h-screen">
+<!-- BEGIN: LeftSidebar -->
+<aside class="fixed inset-y-0 left-0 z-30 flex w-[240px] flex-col justify-between border-r border-[#e4e4e7] bg-white px-3 py-4" data-purpose="primary-sidebar">
+<!-- Top Brand & Navigation -->
+<div>
+<!-- Brand Header -->
+<div class="mb-6 flex items-center gap-2.5 px-2" data-purpose="brand-header">
+<div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#4f46e5] text-white shadow-sm">
+<!-- Briefcase Icon -->
+<svg aria-hidden="true" class="h-4.5 w-4.5" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+<rect height="14" rx="2" ry="2" width="20" x="2" y="7"></rect>
+<path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+</svg>
+</div>
+<div class="min-w-0">
+<p class="truncate text-sm font-semibold tracking-tight text-zinc-900">
+              Smart Career Tracker
+            </p>
+<p class="truncate text-[11px] font-medium text-zinc-500">
+              Application Manager
+            </p>
+</div>
+</div>
+<!-- Primary Navigation Links -->
+<nav aria-label="Main Navigation" class="space-y-1">
+<!-- Dashboard -->
+<a class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<svg aria-hidden="true" class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" rx="1" width="7" x="3" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="3"></rect>
+<rect height="7" rx="1" width="7" x="14" y="14"></rect>
+<rect height="7" rx="1" width="7" x="3" y="14"></rect>
+</svg>
+<span>Dashboard</span>
+</a>
+<!-- Applications -->
+<a class="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<span class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+</svg>
+<span>Applications</span>
+</span>
+<span class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-zinc-100 px-1.5 text-[11px] font-semibold text-zinc-600">
+              9
+            </span>
+</a>
+<!-- Reminders (Active State) -->
+<a aria-current="page" class="flex items-center gap-2.5 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-sm font-semibold text-[#4f46e5]" href="#">
+<svg aria-hidden="true" class="h-4 w-4 text-[#4f46e5]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+<line x1="16" x2="16" y1="2" y2="6"></line>
+<line x1="8" x2="8" y1="2" y2="6"></line>
+<line x1="3" x2="21" y1="10" y2="10"></line>
+</svg>
+<span>Reminders</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<svg aria-hidden="true" class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<line x1="18" x2="18" y1="20" y2="10"></line>
+<line x1="12" x2="12" y1="20" y2="4"></line>
+<line x1="6" x2="6" y1="20" y2="14"></line>
+</svg>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Notifications & User Profile -->
+<div class="space-y-2 border-t border-zinc-100 pt-3">
+<!-- Notifications Row -->
+<button class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" type="button">
+<span class="flex items-center gap-2.5">
+<svg aria-hidden="true" class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+</svg>
+<span>Notifications</span>
+</span>
+<span class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-rose-600 px-1.5 text-[11px] font-semibold text-white">
+            8
+          </span>
+</button>
+<!-- User Profile Card -->
+<div class="flex items-center justify-between rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-2.5" data-purpose="user-profile-card">
+<div class="flex min-w-0 items-center gap-2.5">
+<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-[#4f46e5]">
+              AD
+            </div>
+<div class="min-w-0">
+<p class="truncate text-xs font-semibold text-zinc-900">
+                Alex Demo Student
+              </p>
+<p class="truncate text-[11px] text-zinc-500">
+                CS Undergrad '26
+              </p>
+</div>
+</div>
+<button aria-label="Log out" class="shrink-0 rounded-lg p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- BEGIN: MainContent -->
+<main class="ml-[240px] flex-1 px-8 py-7">
+<div class="mx-auto max-w-6xl space-y-6">
+<!-- BEGIN: PageHeader -->
+<header class="flex flex-wrap items-center justify-between gap-4" data-purpose="page-header">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-zinc-900">
+              Reminders &amp; Alerts
+            </h1>
+<p class="mt-1 text-sm text-zinc-500">
+              Never miss an online assessment, interview round, or submission deadline.
+            </p>
+</div>
+<button class="inline-flex items-center gap-2 rounded-xl bg-[#4f46e5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-[#4f46e5] focus:ring-offset-2" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+<span>Schedule Reminder</span>
+</button>
+</header>
+<!-- END: PageHeader -->
+<!-- BEGIN: FilterControlsBar -->
+<section aria-label="Filter and status controls" class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white px-4 py-3 shadow-sm" data-purpose="filter-controls-bar">
+<!-- Segmented Status Tabs -->
+<div aria-label="Reminder status" class="inline-flex items-center rounded-xl bg-zinc-100/80 p-1" role="tablist">
+<button aria-selected="true" class="status-tab rounded-lg bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4f46e5] shadow-sm transition-all" data-status-tab="upcoming" role="tab" type="button">
+              Upcoming
+            </button>
+<button aria-selected="false" class="status-tab rounded-lg px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition-all hover:text-zinc-900" data-status-tab="completed" role="tab" type="button">
+              Completed
+            </button>
+<button aria-selected="false" class="status-tab rounded-lg px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition-all hover:text-zinc-900" data-status-tab="all" role="tab" type="button">
+              All Reminders
+            </button>
+</div>
+<!-- Type Filter Chips -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="mr-1 inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+</svg>
+              Type:
+            </span>
+<button class="type-chip rounded-full bg-zinc-900 px-3 py-1 text-xs font-semibold text-white transition-colors" data-type-filter="all" type="button">
+              All
+            </button>
+<button class="type-chip rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900" data-type-filter="deadline" type="button">
+              Deadline
+            </button>
+<button class="type-chip rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900" data-type-filter="assessment" type="button">
+              Assessment
+            </button>
+<button class="type-chip rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900" data-type-filter="interview" type="button">
+              Interview
+            </button>
+<button class="type-chip rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900" data-type-filter="follow-up" type="button">
+              Follow-up
+            </button>
+<button class="type-chip rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900" data-type-filter="custom" type="button">
+              Custom
+            </button>
+</div>
+</section>
+<!-- END: FilterControlsBar -->
+<!-- BEGIN: OverdueRemindersSection -->
+<section aria-labelledby="overdue-heading" data-purpose="overdue-reminders-section">
+<div class="mb-3 flex items-center gap-2.5">
+<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-700" id="overdue-heading">
+              Overdue
+            </h2>
+<span class="inline-flex h-5 min-w-[22px] items-center justify-center rounded-full bg-rose-100 px-2 text-xs font-semibold text-rose-700" id="overdue-count-badge">
+              8
+            </span>
+</div>
+<div class="space-y-3" id="overdue-list">
+<!-- Overdue Item 1: Amazon Online Assessment Part 2 Due -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="assessment">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Amazon Online Assessment Part 2 Due as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#4f46e5]">
+                      Assessment
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Amazon Online Assessment Part 2 Due
+                    </h3>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 24, 2026, 02:00 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Amazon
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 2: Google Technical Interview Round 2 -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="interview">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Google Technical Interview Round 2 as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                      Interview
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Google Technical Interview Round 2
+                    </h3>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 25, 2026, 02:00 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Google
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 3: Infosys Specialist Programmer Panel Discussion -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="interview">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Infosys Specialist Programmer Panel Discussion as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                      Interview
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Infosys Specialist Programmer Panel Discussion
+                    </h3>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 26, 2026, 02:00 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Infosys
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 4: Stripe Offer Decision Deadline -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Stripe Offer Decision Deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Stripe Offer Decision Deadline
+                    </h3>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 27, 2026, 02:00 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Stripe
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 5: Deadline approaching: Amazon - Software Development Engineer I (AWS) -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Amazon Software Development Engineer I deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Amazon - Software Development Engineer I (AWS)
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-11-28
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 27, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Amazon
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 6: Deadline approaching: Stripe - Backend Engineering Intern -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Stripe Backend Engineering Intern deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Stripe - Backend Engineering Intern
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-11-30
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Nov 29, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Stripe
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 7: Deadline approaching: Atlassian - Site Reliability Engineering Intern -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Atlassian Site Reliability Engineering Intern deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Atlassian - Site Reliability Engineering Intern
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-12-02
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Dec 1, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Atlassian
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Overdue Item 8: Deadline approaching: Infosys - Specialist Programmer -->
+<article class="reminder-card reminder-card-overdue flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="overdue" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Infosys Specialist Programmer deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Infosys - Specialist Programmer
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-12-05
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Dec 4, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-600">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="12" x2="12" y1="8" y2="12"></line>
+<line x1="12" x2="12.01" y1="16" y2="16"></line>
+</svg>
+                      Overdue
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Infosys
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+</div>
+</section>
+<!-- END: OverdueRemindersSection -->
+<!-- BEGIN: UpcomingRemindersSection -->
+<section aria-labelledby="upcoming-heading" data-purpose="upcoming-reminders-section">
+<div class="mb-3 flex items-center gap-2.5">
+<h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-700" id="upcoming-heading">
+              Upcoming
+            </h2>
+<span class="inline-flex h-5 min-w-[22px] items-center justify-center rounded-full bg-indigo-100 px-2 text-xs font-semibold text-[#4f46e5]" id="upcoming-count-badge">
+              3
+            </span>
+</div>
+<div class="space-y-3" id="upcoming-list">
+<!-- Upcoming Item 1: Deadline approaching: Zoho Corporation - Product Developer -->
+<article class="reminder-card flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="upcoming" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Zoho Corporation Product Developer deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Zoho Corporation - Product Developer
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-12-10
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Dec 9, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#4f46e5]">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Upcoming
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Zoho Corporation
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Upcoming Item 2: Deadline approaching: Google - Software Engineer Intern -->
+<article class="reminder-card flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="upcoming" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Google Software Engineer Intern deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Google - Software Engineer Intern
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-12-15
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Dec 14, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#4f46e5]">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Upcoming
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Google
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+<!-- Upcoming Item 3: Deadline approaching: Microsoft - Software Engineer (Azure Core) -->
+<article class="reminder-card flex items-start justify-between gap-4 rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-sm transition-shadow hover:shadow-md" data-status="upcoming" data-type="deadline">
+<div class="flex items-start gap-3.5">
+<button aria-label="Mark Microsoft Software Engineer Azure Core deadline as completed" class="reminder-checkbox mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-zinc-300 text-transparent transition-colors hover:border-[#4f46e5]" type="button">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+</button>
+<div class="space-y-1.5">
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600">
+                      Deadline
+                    </span>
+<h3 class="text-sm font-semibold text-zinc-900">
+                      Deadline approaching: Microsoft - Software Engineer (Azure Core)
+                    </h3>
+</div>
+<p class="text-xs text-zinc-500">
+                    Application deadline is set for 2026-12-20
+                  </p>
+<div class="flex flex-wrap items-center gap-3 text-xs text-zinc-500">
+<span class="inline-flex items-center gap-1">
+<svg aria-hidden="true" class="h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Dec 19, 2026, 02:30 PM
+                    </span>
+<span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-[#4f46e5]">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+                      Upcoming
+                    </span>
+<a class="inline-flex items-center gap-1 font-medium text-[#4f46e5] hover:underline" href="#">
+<svg aria-hidden="true" class="h-3 w-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+                      Microsoft
+                    </a>
+</div>
+</div>
+</div>
+<button aria-label="Delete reminder" class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" type="button">
+<svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="3 6 5 6 21 6"></polyline>
+<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+</svg>
+</button>
+</article>
+</div>
+</section>
+<!-- END: UpcomingRemindersSection -->
+</div>
+</main>
+<!-- END: MainContent -->
+</div>
+<script data-purpose="reminder-filters-and-checkboxes">
+    document.addEventListener('DOMContentLoaded', () => {
+      const typeChips = document.querySelectorAll('.type-chip');
+      const statusTabs = document.querySelectorAll('.status-tab');
+      const cards = document.querySelectorAll('.reminder-card');
+      const checkboxes = document.querySelectorAll('.reminder-checkbox');
+
+      let activeType = 'all';
+
+      const applyFilters = () => {
+        cards.forEach((card) => {
+          const matchesType = activeType === 'all' || card.dataset.type === activeType;
+          card.style.display = matchesType ? 'flex' : 'none';
+        });
+      };
+
+      typeChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeType = chip.dataset.typeFilter;
+          typeChips.forEach((c) => {
+            c.classList.remove('bg-zinc-900', 'text-white', 'font-semibold');
+            c.classList.add('bg-zinc-100', 'text-zinc-600', 'font-medium');
+          });
+          chip.classList.remove('bg-zinc-100', 'text-zinc-600', 'font-medium');
+          chip.classList.add('bg-zinc-900', 'text-white', 'font-semibold');
+          applyFilters();
+        });
+      });
+
+      statusTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          statusTabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-white', 'text-[#4f46e5]', 'shadow-sm', 'font-semibold');
+            t.classList.add('text-zinc-600', 'font-medium');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-zinc-600', 'font-medium');
+          tab.classList.add('bg-white', 'text-[#4f46e5]', 'shadow-sm', 'font-semibold');
+        });
+      });
+
+      checkboxes.forEach((box) => {
+        box.addEventListener('click', () => {
+          const isChecked = box.classList.toggle('bg-[#4f46e5]');
+          box.classList.toggle('border-[#4f46e5]', isChecked);
+          box.classList.toggle('border-zinc-300', !isChecked);
+          box.classList.toggle('text-white', isChecked);
+          box.classList.toggle('text-transparent', !isChecked);
+          const card = box.closest('.reminder-card');
+          if (card) {
+            card.classList.toggle('opacity-60', isChecked);
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

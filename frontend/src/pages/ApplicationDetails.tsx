@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft,
-  Building,
   Briefcase,
   MapPin,
   Calendar,
   ExternalLink,
   Clock,
-  FileText,
   Trash2,
   ArrowRightCircle,
   History,
@@ -17,13 +15,20 @@ import {
   Plus,
   Sparkles,
 } from 'lucide-react';
-import { Application, ApplicationHistory, ApplicationStatus, CreateReminderRequest, Reminder } from '../types';
+import {
+  Application,
+  ApplicationHistory,
+  ApplicationStatus,
+  CreateReminderRequest,
+  Reminder,
+} from '../types';
 import { trackerService } from '../services/trackerService';
 import { StatusBadge } from '../components/applications/StatusBadge';
 import { StatusTransitionModal } from '../components/applications/StatusTransitionModal';
 import { DeleteConfirmModal } from '../components/applications/DeleteConfirmModal';
 import { CreateReminderModal } from '../components/reminders/CreateReminderModal';
 import { AiFollowUpModal } from '../components/applications/AiFollowUpModal';
+import { PageSpinner } from '../components/ui';
 import { formatDate, formatDateTime, isOverdue } from '../utils/dateUtils';
 
 export const ApplicationDetails: React.FC = () => {
@@ -65,13 +70,19 @@ export const ApplicationDetails: React.FC = () => {
     loadData();
   }, [id]);
 
-  const handleStatusChange = async (appId: string, newStatus: ApplicationStatus, notes?: string) => {
+  const handleStatusChange = async (
+    appId: string,
+    newStatus: ApplicationStatus,
+    notes?: string
+  ) => {
     await trackerService.updateStatus(appId, { newStatus, notes });
+    window.dispatchEvent(new Event('applications:updated'));
     loadData();
   };
 
   const handleDelete = async (appId: string, reason: string) => {
     await trackerService.deleteApplication(appId, reason);
+    window.dispatchEvent(new Event('applications:updated'));
     navigate('/applications');
   };
 
@@ -93,22 +104,19 @@ export const ApplicationDetails: React.FC = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="p-12 text-center">
-        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-        <p className="text-sm text-gray-500">Loading application details...</p>
-      </div>
-    );
+    return <PageSpinner label="Loading application details..." />;
   }
 
   if (error || !application) {
     return (
-      <div className="bg-white p-8 rounded-2xl border border-gray-200 text-center max-w-lg mx-auto">
-        <h3 className="text-lg font-bold text-gray-900 mb-2">Application Not Found</h3>
-        <p className="text-sm text-gray-500 mb-4">{error || 'Could not find the requested application.'}</p>
+      <div className="bg-surface p-8 rounded-2xl border border-line shadow-card text-center max-w-lg mx-auto">
+        <h3 className="text-lg font-bold text-ink mb-2">Application Not Found</h3>
+        <p className="text-sm text-muted mb-4">
+          {error || 'Could not find the requested application.'}
+        </p>
         <Link
           to="/applications"
-          className="inline-flex items-center space-x-2 px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-semibold hover:bg-indigo-700 transition"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-on-primary rounded-xl text-sm font-medium hover:bg-brand-700 transition shadow-card"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Applications</span>
@@ -118,59 +126,61 @@ export const ApplicationDetails: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Navigation Breadcrumb & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <>
+      <div className="space-y-6">
+      {/* 1. Top Action Bar */}
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/applications"
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-gray-500 hover:text-indigo-600 transition"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-ink transition-colors group"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           <span>Back to Applications</span>
         </Link>
 
-        <div className="flex items-center space-x-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
+            type="button"
             onClick={() => setIsAiFollowUpOpen(true)}
-            className="flex items-center space-x-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3.5 py-2 rounded-xl text-sm font-semibold transition border border-indigo-200 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-brand-200 bg-surface text-brand-600 hover:bg-brand-50 text-sm font-medium transition-all active:scale-[0.98] shadow-card"
             title="Draft an outreach email to the recruiter"
           >
-            <Sparkles className="w-4 h-4 text-indigo-600" />
+            <Sparkles className="w-4 h-4" />
             <span>AI Email Drafter</span>
           </button>
           <button
+            type="button"
             onClick={() => setIsTransitionOpen(true)}
-            className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-xs transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-on-primary text-sm font-medium transition-all active:scale-[0.98] shadow-card"
           >
             <ArrowRightCircle className="w-4 h-4" />
             <span>Update Stage</span>
           </button>
           <button
+            type="button"
             onClick={() => setIsDeleteOpen(true)}
-            className="flex items-center space-x-2 bg-rose-50 hover:bg-rose-100 text-rose-700 px-3 py-2 rounded-xl text-sm font-semibold transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-line bg-surface text-status-rejected hover:bg-error-container/40 hover:border-status-rejected/40 text-sm font-medium transition-all active:scale-[0.98]"
           >
             <Trash2 className="w-4 h-4" />
             <span>Delete</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Main Header Card */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
-          <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-2xl shrink-0">
+      {/* 2. Hero Application Header Card */}
+      <section className="bg-surface border border-line rounded-xl shadow-card p-6 md:p-8 space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-16 h-16 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center text-display shrink-0">
               {application.companyName.charAt(0).toUpperCase()}
             </div>
-            <div>
-              <h1 className="text-2xl font-extrabold text-gray-900 tracking-tight">
-                {application.companyName}
-              </h1>
-              <p className="text-base text-gray-600 font-medium">{application.jobRole}</p>
+            <div className="min-w-0">
+              <h1 className="text-display text-ink truncate">{application.companyName}</h1>
+              <p className="text-sm text-muted mt-0.5 truncate">{application.jobRole}</p>
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="shrink-0">
             <StatusBadge
               status={application.status}
               isInteractive
@@ -181,187 +191,200 @@ export const ApplicationDetails: React.FC = () => {
           </div>
         </div>
 
-        {/* Details Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
-          <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
-              Job Type
-            </span>
-            <div className="flex items-center space-x-2 text-sm font-semibold text-gray-800">
-              <Briefcase className="w-4 h-4 text-gray-400" />
-              <span>{application.jobType ? application.jobType.replace('_', ' ') : 'Internship'}</span>
+        {/* Metadata Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-5 border-y border-line">
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-muted uppercase tracking-wider">Job Type</div>
+            <div className="flex items-center gap-2 text-sm font-medium text-ink">
+              <Briefcase className="w-4 h-4 text-muted shrink-0" />
+              <span>
+                {application.jobType ? application.jobType.replace('_', ' ') : 'INTERNSHIP'}
+              </span>
             </div>
           </div>
 
-          <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
-              Location
-            </span>
-            <div className="flex items-center space-x-2 text-sm font-semibold text-gray-800">
-              <MapPin className="w-4 h-4 text-gray-400" />
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-muted uppercase tracking-wider">Location</div>
+            <div className="flex items-center gap-2 text-sm font-medium text-ink">
+              <MapPin className="w-4 h-4 text-muted shrink-0" />
               <span>{application.location || 'Remote / Unspecified'}</span>
             </div>
           </div>
 
-          <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-muted uppercase tracking-wider">
               Applied Date
-            </span>
-            <div className="flex items-center space-x-2 text-sm font-semibold text-gray-800">
-              <Calendar className="w-4 h-4 text-gray-400" />
+            </div>
+            <div className="flex items-center gap-2 text-sm font-medium text-ink">
+              <Calendar className="w-4 h-4 text-muted shrink-0" />
               <span>{formatDate(application.appliedDate)}</span>
             </div>
           </div>
 
-          <div>
-            <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
-              Deadline
-            </span>
+          <div className="space-y-1.5">
+            <div className="text-xs font-medium text-muted uppercase tracking-wider">Deadline</div>
             <div
-              className={`flex items-center space-x-2 text-sm font-semibold ${
-                isOverdue(application.deadline) ? 'text-rose-600' : 'text-gray-800'
+              className={`flex items-center gap-2 text-sm font-medium ${
+                isOverdue(application.deadline) ? 'text-status-rejected' : 'text-ink'
               }`}
             >
-              <Clock className="w-4 h-4" />
+              <Clock className="w-4 h-4 shrink-0" />
               <span>{formatDate(application.deadline)}</span>
             </div>
           </div>
         </div>
 
-        {/* Links & Notes */}
+        {/* Links & Application Notes */}
         {(application.jobUrl || application.notes) && (
-          <div className="mt-6 pt-6 border-t border-gray-100 space-y-4">
+          <div className="space-y-4">
             {application.jobUrl && (
-              <div>
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
+              <div className="space-y-1">
+                <div className="text-xs font-medium text-muted uppercase tracking-wider">
                   Job Posting URL
-                </span>
+                </div>
                 <a
                   href={application.jobUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-indigo-600 hover:underline inline-flex items-center space-x-1"
+                  className="text-sm font-medium text-brand-600 hover:underline inline-flex items-center gap-1.5 break-all"
                 >
                   <span>{application.jobUrl}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
             )}
 
             {application.notes && (
-              <div>
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider block mb-1">
+              <div className="space-y-2">
+                <div className="text-xs font-medium text-muted uppercase tracking-wider">
                   Application Notes
-                </span>
-                <div className="p-4 bg-gray-50 rounded-xl border border-gray-200 text-sm text-gray-700 whitespace-pre-wrap">
+                </div>
+                <div className="p-4 rounded-xl bg-surface-container-low border border-line text-sm text-ink leading-relaxed whitespace-pre-wrap">
                   {application.notes}
                 </div>
               </div>
             )}
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Status History Timeline Section */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xs">
-        <div className="flex items-center space-x-2 mb-6">
-          <History className="w-5 h-5 text-indigo-600" />
-          <h2 className="text-lg font-bold text-gray-900">Application Timeline & Status History</h2>
-        </div>
+      {/* 3. Asymmetric Two-Column Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left/Main Column: Application Timeline & Status History */}
+        <section className="lg:col-span-7 bg-surface border border-line rounded-xl shadow-card p-6 space-y-6">
+          <div className="flex items-center gap-2.5 pb-4 border-b border-line">
+            <History className="w-5 h-5 text-brand-600 shrink-0" />
+            <h2 className="text-title text-ink">Application Timeline & Status History</h2>
+          </div>
 
-        {history.length === 0 ? (
-          <p className="text-sm text-gray-500">No status changes recorded yet.</p>
-        ) : (
-          <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-indigo-100">
-            {history.map((record, index) => (
-              <div key={record.id || index} className="relative group">
-                {/* Timeline Dot */}
-                <div className="absolute -left-6 top-1.5 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50 flex items-center justify-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
-                </div>
-
-                <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-1">
-                    <div className="flex items-center space-x-2">
-                      {record.oldStatus && (
-                        <>
-                          <span className="font-semibold text-gray-600">
-                            {record.oldStatus.replace('_', ' ')}
-                          </span>
-                          <span className="text-gray-400">→</span>
-                        </>
-                      )}
-                      <span className="font-bold text-indigo-700">
-                        {record.newStatus ? record.newStatus.replace('_', ' ') : 'DELETED'}
+          {history.length === 0 ? (
+            <p className="text-sm text-muted">No status changes recorded yet.</p>
+          ) : (
+            <div className="relative pl-6 space-y-6">
+              <div className="absolute left-[7px] top-2 bottom-2 w-px bg-line" />
+              {history.map((record, index) => (
+                <div key={record.id || index} className="relative">
+                  <span className="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-brand-50" />
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        {record.oldStatus && (
+                          <>
+                            <span className="text-xs font-semibold text-muted">
+                              {record.oldStatus.replace('_', ' ')}
+                            </span>
+                            <span className="text-subtle text-xs">→</span>
+                          </>
+                        )}
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-600 text-xs font-semibold border border-brand-200">
+                          {record.newStatus ? record.newStatus.replace('_', ' ') : 'DELETED'}
+                        </span>
+                      </div>
+                      <span className="text-xs text-muted">
+                        {formatDateTime(record.changedAt)}
                       </span>
                     </div>
-                    <span className="text-gray-400 font-medium">
-                      {formatDateTime(record.changedAt)}
-                    </span>
-                  </div>
 
-                  {record.notes && (
-                    <p className="text-sm text-gray-700 font-medium">{record.notes}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* Linked Reminders Section */}
-      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-xs">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-2">
-            <Bell className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-lg font-bold text-gray-900">Application Reminders & Alerts</h2>
-          </div>
-          <button
-            onClick={() => setIsReminderModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Add Reminder
-          </button>
-        </div>
-
-        {reminders.length === 0 ? (
-          <p className="text-sm text-gray-500">
-            No specific reminders scheduled for this application. Click "Add Reminder" to set one.
-          </p>
-        ) : (
-          <div className="space-y-3">
-            {reminders.map((r) => (
-              <div
-                key={r.id}
-                className="flex items-center justify-between p-3.5 bg-gray-50 rounded-xl border border-gray-200 gap-3 text-xs"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="px-2 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-700 shrink-0">
-                    {r.reminderType}
-                  </span>
-                  <div className="min-w-0">
-                    <p className={`font-semibold truncate ${r.completed ? 'line-through text-gray-400' : 'text-gray-900'}`}>
-                      {r.title}
-                    </p>
-                    <p className="text-gray-500 mt-0.5">{formatDateTime(r.reminderDate)}</p>
+                    {record.notes && (
+                      <div className="p-3.5 rounded-xl bg-surface-container-low border border-line text-sm text-ink">
+                        {record.notes}
+                      </div>
+                    )}
                   </div>
                 </div>
-                <button
-                  onClick={() => handleToggleReminderComplete(r.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                    r.completed
-                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                      : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-100'
+              ))}
+            </div>
+          )}
+        </section>
+
+        {/* Right Column: Application Reminders & Alerts */}
+        <section className="lg:col-span-5 bg-surface border border-line rounded-xl shadow-card p-6 space-y-5">
+          <div className="flex items-center justify-between pb-4 border-b border-line gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Bell className="w-5 h-5 text-brand-600 shrink-0" />
+              <h2 className="text-title text-ink leading-snug">Application Reminders & Alerts</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsReminderModalOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line bg-surface hover:bg-surface-container-low text-brand-600 text-xs font-medium transition-colors shrink-0"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add Reminder</span>
+            </button>
+          </div>
+
+          {reminders.length === 0 ? (
+            <p className="text-sm text-muted">
+              No specific reminders scheduled for this application. Click &quot;Add Reminder&quot; to set one.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {reminders.map((r) => (
+                <div
+                  key={r.id}
+                  className={`p-4 rounded-xl border border-line bg-surface-container-low/60 space-y-3 transition-all ${
+                    r.completed ? 'opacity-65' : ''
                   }`}
                 >
-                  {r.completed ? 'Completed' : 'Mark Done'}
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-brand-50 text-brand-600 text-[11px] font-semibold">
+                      {r.reminderType}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleReminderComplete(r.id)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-colors ${
+                        r.completed
+                          ? 'bg-emerald-50 text-status-offer border-emerald-200'
+                          : 'bg-surface border-line text-ink hover:bg-brand-50 hover:border-brand-200 hover:text-brand-600'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{r.completed ? 'Completed' : 'Mark Done'}</span>
+                    </button>
+                  </div>
+
+                  <div className="space-y-1">
+                    <p
+                      className={`text-sm font-medium ${
+                        r.completed ? 'line-through text-muted' : 'text-ink'
+                      }`}
+                    >
+                      {r.title}
+                    </p>
+                    <div className="flex items-center gap-1.5 text-xs text-muted">
+                      <Clock className="w-3.5 h-3.5 shrink-0" />
+                      <span>{formatDateTime(r.reminderDate)}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+
       </div>
 
       {/* Modals */}
@@ -391,6 +414,6 @@ export const ApplicationDetails: React.FC = () => {
         onClose={() => setIsAiFollowUpOpen(false)}
         application={application}
       />
-    </div>
+    </>
   );
 };

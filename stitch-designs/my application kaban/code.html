@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Applications — Smart Career Tracker</title>
+<!-- Tailwind CSS v3 CDN with forms and container-queries plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Inter Font for clean modern typography -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+<style data-purpose="scrollbar-styling">
+    /* Subtle custom scrollbar for horizontal Kanban board */
+    .kanban-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .kanban-scroll::-webkit-scrollbar-track {
+      background: #f4f4f5;
+      border-radius: 9999px;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb {
+      background: #d4d4d8;
+      border-radius: 9999px;
+    }
+    .kanban-scroll::-webkit-scrollbar-thumb:hover {
+      background: #a1a1aa;
+    }
+  </style>
+</head>
+<body class="bg-zinc-100 text-zinc-900 antialiased">
+<div class="flex min-h-screen">
+<!-- BEGIN: SidebarNavigation -->
+<aside class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col justify-between border-r border-zinc-200 bg-white">
+<!-- Top Brand & Primary Navigation -->
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-5 py-6">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="min-w-0">
+<p class="truncate text-sm font-bold text-zinc-900">Smart Career Tracker</p>
+<p class="truncate text-xs text-zinc-500">Application Manager</p>
+</div>
+</div>
+<!-- Primary Navigation Links -->
+<nav aria-label="Main Navigation" class="mt-2 space-y-1 px-3">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Dashboard</span>
+</a>
+<!-- Active State: Applications -->
+<a aria-current="page" class="flex items-center justify-between rounded-lg border border-indigo-100 bg-indigo-50/70 px-3 py-2.5 text-sm font-semibold text-indigo-600 shadow-xs" href="#">
+<div class="flex items-center gap-3">
+<svg class="h-4 w-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Applications</span>
+</div>
+<span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-indigo-600 shadow-xs">9</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Reminders</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Pinned Notifications & User Profile -->
+<div class="border-t border-zinc-200 p-3">
+<!-- Notifications Link -->
+<a class="mb-3 flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900" href="#">
+<div class="flex items-center gap-3">
+<svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Notifications</span>
+</div>
+<span class="rounded-full bg-rose-600 px-2 py-0.5 text-xs font-semibold text-white">8</span>
+</a>
+<!-- User Profile Card -->
+<div class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-2.5 shadow-xs">
+<div class="flex min-w-0 items-center gap-2.5">
+<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-600">
+              AD
+            </div>
+<div class="min-w-0">
+<p class="truncate text-xs font-semibold text-zinc-900">Alex Demo Student</p>
+<p class="truncate text-[11px] text-zinc-500">CS Undergrad '26</p>
+</div>
+</div>
+<button class="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-600" title="Sign out" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</aside>
+<!-- END: SidebarNavigation -->
+<!-- BEGIN: MainContent -->
+<main class="ml-64 flex-1 p-8">
+<!-- BEGIN: PageHeader -->
+<header class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+<div>
+<h1 class="text-2xl font-bold tracking-tight text-zinc-900">My Applications</h1>
+<p class="mt-1 text-sm text-zinc-500">Track and advance all your job and internship opportunities</p>
+</div>
+<!-- View Controls & Primary Action -->
+<div class="flex items-center gap-3">
+<!-- Segmented View Switcher -->
+<div aria-label="View Switcher" class="inline-flex rounded-lg border border-zinc-200 bg-zinc-50 p-1 shadow-xs" role="group">
+<button class="view-toggle-btn inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-zinc-600 transition-colors hover:text-zinc-900" data-view="table" type="button">
+<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Table</span>
+</button>
+<button class="view-toggle-btn inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-indigo-600 shadow-xs" data-view="board" type="button">
+<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Board</span>
+</button>
+</div>
+<!-- Primary Add Application Button -->
+<button class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Add Application</span>
+</button>
+</div>
+</header>
+<!-- END: PageHeader -->
+<!-- BEGIN: SearchAndFilterBar -->
+<section aria-label="Search and Filters" class="mb-6 rounded-xl border border-zinc-200 bg-white p-3 shadow-sm">
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+<!-- Search Input -->
+<div class="relative flex-1">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<svg class="h-4 w-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<input class="block w-full rounded-lg border border-zinc-200 bg-zinc-50/50 py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder-zinc-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500" id="search-applications" placeholder="Search company, role, or location..." type="text"/>
+</div>
+<!-- Filter Dropdowns -->
+<div class="flex items-center gap-2.5">
+<span class="hidden text-zinc-400 sm:inline-flex" title="Filter options">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</span>
+<select aria-label="Filter by status" class="rounded-lg border border-zinc-200 bg-white py-2 pl-3 pr-8 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" id="status-filter">
+<option value="all">All Statuses</option>
+<option value="saved">Saved</option>
+<option value="applied">Applied</option>
+<option value="assessment">Assessment</option>
+<option value="interview">Interview</option>
+<option value="offer">Offer</option>
+<option value="rejected">Rejected</option>
+</select>
+<select aria-label="Filter by job type" class="rounded-lg border border-zinc-200 bg-white py-2 pl-3 pr-8 text-xs font-medium text-zinc-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500" id="type-filter">
+<option value="all">All Types</option>
+<option value="full-time">Full-time</option>
+<option value="internship">Internship</option>
+</select>
+</div>
+</div>
+</section>
+<!-- END: SearchAndFilterBar -->
+<!-- BEGIN: KanbanBoard -->
+<section aria-label="Applications Kanban Board" class="kanban-scroll flex gap-4 overflow-x-auto pb-4">
+<!-- Column 1: SAVED -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-zinc-400 bg-zinc-50/70 p-3" data-column="saved">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Saved</h2>
+<span class="rounded-full bg-zinc-200/80 px-2 py-0.5 text-xs font-semibold text-zinc-700">1</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Zoho Corporation -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="saved">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Zoho Corporation</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600">
+<span class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span>
+                  Saved
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Product Developer</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Chennai, India</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 20, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Column 2: APPLIED -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-blue-500 bg-zinc-50/70 p-3" data-column="applied">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Applied</h2>
+<span class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700">2</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Atlassian -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="applied">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Atlassian</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-600">
+<span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                  Applied
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Site Reliability Engineering Intern</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Mountain View, CA</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 18, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- Card: Microsoft -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="applied">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Microsoft</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-600">
+<span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
+                  Applied
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Software Engineer (Azure Core)</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Redmond, WA</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 14, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Column 3: ASSESSMENT -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-violet-500 bg-zinc-50/70 p-3" data-column="assessment">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Assessment</h2>
+<span class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">1</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Amazon -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="assessment">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Amazon</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-medium text-violet-600">
+<span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>
+                  Assessment
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Software Development Engineer I</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Seattle, WA</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 10, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Column 4: INTERVIEW -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-amber-500 bg-zinc-50/70 p-3" data-column="interview">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Interview</h2>
+<span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">3</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Infosys -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="interview">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Infosys</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-600">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                  Interview
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Specialist Programmer</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Bangalore, India</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 5, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- Card: Google -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="interview">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Google</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-600">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                  Interview
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Software Engineer Intern</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Mountain View, CA</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Nov 1, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+<!-- Card: Stripe Internal -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="interview">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Stripe Internal</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-600">
+<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                  Interview
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Software Engineer</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Remote</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">—</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Column 5: OFFER -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-emerald-500 bg-zinc-50/70 p-3" data-column="offer">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Offer</h2>
+<span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">1</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Stripe -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="offer">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Stripe</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-600">
+<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                  Offer
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Backend Engineering Intern</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>San Francisco, CA</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Oct 15, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- Column 6: REJECTED -->
+<div class="flex w-72 shrink-0 flex-col rounded-xl border border-zinc-200 border-t-2 border-t-rose-500 bg-zinc-50/70 p-3" data-column="rejected">
+<div class="mb-3 flex items-center justify-between px-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-700">Rejected</h2>
+<span class="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700">1</span>
+</div>
+<div class="space-y-3">
+<!-- Card: Freshworks -->
+<article class="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm transition-all hover:shadow-md" data-purpose="application-card" data-status="rejected">
+<div class="flex items-start justify-between gap-2">
+<h3 class="text-sm font-semibold text-zinc-900">Freshworks</h3>
+<span class="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-600">
+<span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span>
+                  Rejected
+                </span>
+</div>
+<p class="mt-1.5 text-sm font-medium text-zinc-800">Frontend Engineering Intern</p>
+<div class="mt-2 flex items-center gap-1.5 text-xs text-zinc-500">
+<svg class="h-3.5 w-3.5 shrink-0 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Chennai, India</span>
+</div>
+<div class="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3">
+<span class="text-xs text-zinc-400">Oct 20, 2026</span>
+<div class="flex items-center gap-1">
+<button class="rounded-md p-1 text-zinc-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600" title="Advance stage" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="delete-card-btn rounded-md p-1 text-zinc-400 transition-colors hover:bg-rose-50 hover:text-rose-600" title="Delete application" type="button">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: KanbanBoard -->
+</main>
+<!-- END: MainContent -->
+</div>
+<!-- Interactive Filtering & Card Actions -->
+<script data-purpose="kanban-filtering">
+    const searchInput = document.getElementById('search-applications');
+    const statusFilter = document.getElementById('status-filter');
+    const cards = document.querySelectorAll('[data-purpose="application-card"]');
+    const columns = document.querySelectorAll('[data-column]');
+
+    function filterApplications() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedStatus = statusFilter.value;
+
+      cards.forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        const cardStatus = card.getAttribute('data-status');
+        const matchesSearch = text.includes(query);
+        const matchesStatus = selectedStatus === 'all' || cardStatus === selectedStatus;
+
+        card.style.display = matchesSearch && matchesStatus ? 'block' : 'none';
+      });
+
+      columns.forEach((col) => {
+        const colStatus = col.getAttribute('data-column');
+        if (selectedStatus !== 'all' && colStatus !== selectedStatus) {
+          col.style.display = 'none';
+        } else {
+          col.style.display = 'flex';
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', filterApplications);
+    statusFilter.addEventListener('change', filterApplications);
+  </script>
+</body></html>

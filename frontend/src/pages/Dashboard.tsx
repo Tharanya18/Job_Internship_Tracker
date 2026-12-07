@@ -1,29 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FileText,
-  Clock,
-  Video,
+  FolderOpen,
+  TrendingUp,
+  Calendar,
   Award,
   Plus,
   ArrowRight,
-  TrendingUp,
-  LayoutGrid,
+  Kanban,
   CheckCircle2,
-  Calendar,
   Sparkles,
+  BarChart3,
 } from 'lucide-react';
-import { Application, ApplicationStatus, OverviewStats } from '../types';
+import { Application, ApplicationStatus, ConversionRates, OverviewStats } from '../types';
 import { trackerService } from '../services/trackerService';
 import { OverviewCard } from '../components/dashboard/OverviewCard';
 import { ApproachingDeadlines } from '../components/dashboard/ApproachingDeadlines';
 import { StatusBadge } from '../components/applications/StatusBadge';
 import { QuickAddModal } from '../components/applications/QuickAddModal';
+import { PageSpinner } from '../components/ui';
 import { formatDate } from '../utils/dateUtils';
 import { seedDemoPortfolio } from '../utils/demoData';
 
 export const Dashboard: React.FC = () => {
   const [stats, setStats] = useState<OverviewStats | null>(null);
+  const [conversion, setConversion] = useState<ConversionRates | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
@@ -35,12 +36,14 @@ export const Dashboard: React.FC = () => {
     try {
       setIsLoading(true);
       setError('');
-      const [statsData, appsData] = await Promise.all([
+      const [statsData, appsData, conversionData] = await Promise.all([
         trackerService.getOverviewStats(),
         trackerService.getApplications(),
+        trackerService.getConversionRates(),
       ]);
       setStats(statsData);
       setApplications(appsData);
+      setConversion(conversionData);
     } catch (err: any) {
       console.error('Failed to load dashboard data:', err);
       setError('Unable to load dashboard data. Please verify your connection.');
@@ -53,9 +56,14 @@ export const Dashboard: React.FC = () => {
     loadDashboardData();
   }, []);
 
+  const notifyAppsUpdated = () => {
+    window.dispatchEvent(new Event('applications:updated'));
+  };
+
   const handleQuickAdd = async (data: any) => {
     await trackerService.createApplication(data);
     setIsQuickAddOpen(false);
+    notifyAppsUpdated();
     await loadDashboardData();
   };
 
@@ -64,7 +72,10 @@ export const Dashboard: React.FC = () => {
       setIsSeedingDemo(true);
       setError('');
       const res = await seedDemoPortfolio();
-      setSeedSuccessMsg(`Demo portfolio loaded: created ${res.count} applications and ${res.remindersCount} reminders.`);
+      setSeedSuccessMsg(
+        `Demo portfolio loaded: created ${res.count} applications and ${res.remindersCount} reminders.`
+      );
+      notifyAppsUpdated();
       await loadDashboardData();
       setTimeout(() => setSeedSuccessMsg(''), 6000);
     } catch (err) {
@@ -78,6 +89,7 @@ export const Dashboard: React.FC = () => {
   const handleStatusChange = async (appId: string, newStatus: ApplicationStatus) => {
     try {
       await trackerService.updateStatus(appId, { newStatus });
+      notifyAppsUpdated();
       await loadDashboardData();
     } catch (err) {
       console.error('Failed to update application status:', err);
@@ -85,64 +97,93 @@ export const Dashboard: React.FC = () => {
   };
 
   const recentApplications = applications.slice(0, 5);
+  const totalApps = stats?.totalApplications ?? 0;
+  const inProgressCount = stats?.inProgress ?? 0;
+  const interviewsCount = stats?.interviews ?? 0;
+  const offersCount = stats?.offers ?? 0;
+
+  const inProgressPct =
+    totalApps > 0 ? `${((inProgressCount / totalApps) * 100).toFixed(1)}%` : undefined;
+  const offersPct =
+    totalApps > 0 ? `${((offersCount / totalApps) * 100).toFixed(1)}%` : undefined;
+
+  const stageBars = [
+    {
+      label: 'Applied',
+      count: conversion?.applied ?? 0,
+      barClass: 'bg-brand-500 group-hover:bg-brand-600',
+    },
+    {
+      label: 'Assessment',
+      count: conversion?.assessment ?? 0,
+      barClass: 'bg-status-assessment opacity-90 group-hover:opacity-100',
+    },
+    {
+      label: 'Interview',
+      count: conversion?.interview ?? 0,
+      barClass: 'bg-brand-600 group-hover:bg-brand-700',
+    },
+    {
+      label: 'Offer',
+      count: conversion?.offer ?? 0,
+      barClass: 'bg-status-offer opacity-90 group-hover:opacity-100',
+    },
+  ];
+  const maxStageCount = Math.max(1, ...stageBars.map((b) => b.count));
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-medium text-slate-500">Loading your dashboard...</p>
-        </div>
-      </div>
-    );
+    return <PageSpinner label="Loading your dashboard..." />;
   }
 
   return (
-    <div className="space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6">
+      {/* Header Bar */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Dashboard Overview</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-display text-ink">Dashboard Overview</h1>
+          <p className="text-sm text-muted mt-1">
             Track your job application pipeline, immediate deadlines, and interview progress.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
+            type="button"
             onClick={handleSeedDemo}
             disabled={isSeedingDemo}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-lg hover:bg-amber-100 shadow-sm transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-ink border border-line text-sm font-medium active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
             title="Inject curated portfolio with Google, Amazon, Stripe, and reminders"
           >
-            <Sparkles className={`w-4 h-4 text-amber-600 ${isSeedingDemo ? 'animate-spin' : ''}`} />
-            {isSeedingDemo ? 'Seeding Portfolio...' : 'Load Demo Portfolio'}
+            <Sparkles className={`w-4 h-4 text-brand-600 ${isSeedingDemo ? 'animate-spin' : ''}`} />
+            <span>{isSeedingDemo ? 'Seeding Portfolio...' : 'Load Demo Portfolio'}</span>
           </button>
           <Link
             to="/applications?view=kanban"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface-container-low text-ink border border-line shadow-card text-sm font-medium active:scale-[0.98] transition-all duration-150"
           >
-            <LayoutGrid className="w-4 h-4 text-slate-500" />
-            Kanban Board
+            <Kanban className="w-4 h-4 text-muted" />
+            <span>Kanban Board</span>
           </Link>
           <button
+            type="button"
             onClick={() => setIsQuickAddOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-on-primary shadow-card text-sm font-medium active:scale-[0.98] transition-all duration-150"
           >
             <Plus className="w-4 h-4" />
-            Quick Add
+            <span>Quick Add</span>
           </button>
         </div>
       </div>
 
       {seedSuccessMsg && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-medium text-emerald-800 flex items-center justify-between shadow-sm animate-fade-in">
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-medium text-emerald-800 flex items-center justify-between shadow-card">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+            <CheckCircle2 className="w-5 h-5 text-status-offer shrink-0" />
             <span>{seedSuccessMsg}</span>
           </div>
           <button
+            type="button"
             onClick={() => setSeedSuccessMsg('')}
-            className="text-xs text-emerald-600 hover:text-emerald-800 font-semibold"
+            className="text-xs text-emerald-700 hover:text-emerald-900 font-semibold"
           >
             Dismiss
           </button>
@@ -150,121 +191,160 @@ export const Dashboard: React.FC = () => {
       )}
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-sm text-status-rejected">
           {error}
         </div>
       )}
 
-      {/* KPI Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* KPI Metric Row (4-column grid) */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <OverviewCard
           title="Total Applications"
-          value={stats?.totalApplications ?? 0}
+          value={totalApps}
+          badgeText={totalApps > 0 ? 'Active' : undefined}
           subtitle="All submitted & tracked jobs"
-          icon={FileText}
-          variant="blue"
+          icon={FolderOpen}
+          variant="neutral"
         />
         <OverviewCard
           title="In Progress"
-          value={stats?.inProgress ?? 0}
+          value={inProgressCount}
+          badgeText={inProgressPct}
           subtitle="Active assessment & interview pipeline"
-          icon={Clock}
+          icon={TrendingUp}
           variant="indigo"
         />
         <OverviewCard
           title="Interviews Scheduled"
-          value={stats?.interviews ?? 0}
+          value={interviewsCount}
+          badgeText={interviewsCount > 0 ? 'Upcoming' : undefined}
           subtitle="Current interview rounds"
-          icon={Video}
+          icon={Calendar}
           variant="amber"
         />
         <OverviewCard
           title="Offers Received"
-          value={stats?.offers ?? 0}
+          value={offersCount}
+          badgeText={offersPct}
           subtitle="Celebration milestones"
           icon={Award}
           variant="emerald"
         />
-      </div>
+      </section>
 
-      {/* Middle Grid: Deadlines & Action Hub */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Approaching Deadlines Widget */}
-        <div className="lg:col-span-2">
-          <ApproachingDeadlines
-            applications={applications}
-            onStatusChange={handleStatusChange}
-          />
-        </div>
-
-        {/* Action & Analytics Hub Card */}
-        <div className="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-xl p-6 text-white shadow-md flex flex-col justify-between">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-xs font-semibold mb-4 border border-indigo-400/20">
-              <TrendingUp className="w-3.5 h-3.5" />
-              Pipeline Analytics
+      {/* Middle Row (Asymmetric 12-column grid) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Left (7 cols): Conversion Insights & Pipeline Velocity */}
+        <div className="lg:col-span-7 bg-surface rounded-xl border border-line shadow-card p-6 flex flex-col justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 className="text-title text-ink">Conversion Insights</h2>
+              <p className="text-sm text-muted mt-0.5">
+                Pipeline velocity across active application stages
+              </p>
             </div>
-            <h3 className="text-xl font-bold tracking-tight">Conversion Insights</h3>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              Explore your application-to-offer funnel, status distribution charts, and rolling 6-month submission trends.
-            </p>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-medium self-start">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-600" />
+              Active Pipeline
+            </span>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-slate-700/60 space-y-3">
+          {/* Vertical Bar Chart */}
+          <div className="my-6 pt-4">
+            <div className="grid grid-cols-4 gap-4 sm:gap-6 items-end h-52 px-2">
+              {stageBars.map((bar) => {
+                const heightPct =
+                  bar.count === 0
+                    ? 0
+                    : Math.max(12, Math.round((bar.count / maxStageCount) * 100));
+                return (
+                  <div
+                    key={bar.label}
+                    className="flex flex-col items-center h-full justify-end group"
+                  >
+                    <span className="text-sm font-medium text-ink tabular-nums mb-2">
+                      {bar.count}
+                    </span>
+                    <div className="w-full max-w-[56px] h-40 bg-surface-container-low rounded-t-xl flex items-end overflow-hidden">
+                      <div
+                        className={`w-full rounded-t-xl transition-all duration-300 ${bar.barClass}`}
+                        style={{ height: `${heightPct}%` }}
+                      />
+                    </div>
+                    <span className="mt-3 text-xs font-medium text-muted">{bar.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Action Footer */}
+          <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
             <Link
               to="/analytics"
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-medium text-sm text-white transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-ink text-sm font-medium active:scale-[0.98] transition-all duration-150"
             >
+              <BarChart3 className="w-4 h-4 text-brand-600" />
               <span>View Detailed Analytics</span>
-              <ArrowRight className="w-4 h-4" />
             </Link>
-
             <Link
               to="/applications"
-              className="w-full inline-flex items-center justify-between px-4 py-2.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 font-medium text-sm text-slate-200 transition-colors border border-slate-700"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-brand-600 hover:bg-brand-50 text-sm font-medium active:scale-[0.98] transition-all duration-150"
             >
               <span>Manage All Applications</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
-      </div>
 
-      {/* Recent Applications Section */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        {/* Right (5 cols): Approaching Deadlines */}
+        <div className="lg:col-span-5">
+          <ApproachingDeadlines
+            applications={applications}
+            onStatusChange={handleStatusChange}
+          />
+        </div>
+      </section>
+
+      {/* Bottom Row: Recent Applications Table */}
+      <section className="bg-surface rounded-xl border border-line shadow-card overflow-hidden">
+        <div className="px-6 py-5 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 className="font-semibold text-slate-900">Recent Applications</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Your most recently updated job applications</p>
+            <h2 className="text-title text-ink">Recent Applications</h2>
+            <p className="text-sm text-muted mt-0.5">
+              Your most recently updated job applications
+            </p>
           </div>
           <Link
             to="/applications"
-            className="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors inline-flex items-center gap-1"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors"
           >
-            View all ({applications.length})
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>View all ({applications.length})</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {recentApplications.length === 0 ? (
           <div className="py-12 text-center px-4">
-            <CheckCircle2 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h4 className="text-base font-semibold text-slate-800">No applications tracked yet</h4>
-            <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+            <CheckCircle2 className="w-12 h-12 text-subtle mx-auto mb-3" />
+            <h4 className="text-base font-semibold text-ink">No applications tracked yet</h4>
+            <p className="text-xs text-muted mt-1 max-w-sm mx-auto">
               Get started by adding your first job application or instantly load our curated demo portfolio.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <button
+                type="button"
                 onClick={handleSeedDemo}
                 disabled={isSeedingDemo}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg hover:bg-amber-100 shadow-sm transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-ink bg-surface-container-low border border-line rounded-xl hover:bg-surface-container transition-colors disabled:opacity-50"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <Sparkles className="w-3.5 h-3.5 text-brand-600" />
                 {isSeedingDemo ? 'Seeding...' : 'Load Curated Demo Portfolio'}
               </button>
               <button
+                type="button"
                 onClick={() => setIsQuickAddOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-on-primary bg-brand-600 rounded-xl hover:bg-brand-700 shadow-card transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add First Application
@@ -273,9 +353,9 @@ export const Dashboard: React.FC = () => {
           </div>
         ) : (
           <div className="overflow-x-auto min-h-[260px]">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 border-b border-slate-200 text-xs font-medium text-slate-500 uppercase tracking-wider">
-                <tr>
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-background border-b border-line text-xs font-medium text-muted uppercase tracking-wider">
                   <th className="px-6 py-3">Company</th>
                   <th className="px-6 py-3">Role</th>
                   <th className="px-6 py-3">Status</th>
@@ -284,40 +364,40 @@ export const Dashboard: React.FC = () => {
                   <th className="px-6 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-line">
                 {recentApplications.map((app) => (
-                  <tr key={app.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-6 py-4 font-medium text-slate-900">
+                  <tr
+                    key={app.id}
+                    className="hover:bg-surface-container-low transition-colors duration-150"
+                  >
+                    <td className="px-6 py-4 font-medium text-ink whitespace-nowrap">
                       <Link
                         to={`/applications/${app.id}`}
-                        className="hover:text-indigo-600 transition-colors"
+                        className="hover:text-brand-600 transition-colors"
                       >
                         {app.companyName}
                       </Link>
                     </td>
-                    <td className="px-6 py-4 text-slate-600">{app.jobRole}</td>
-                    <td className="px-6 py-4">
+                    <td className="px-6 py-4 text-muted whitespace-nowrap">{app.jobRole}</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
                       <StatusBadge
                         status={app.status}
                         isInteractive={true}
-                        onStatusChange={(newStatus: ApplicationStatus) => handleStatusChange(app.id, newStatus)}
+                        onStatusChange={(newStatus: ApplicationStatus) =>
+                          handleStatusChange(app.id, newStatus)
+                        }
                       />
                     </td>
-                    <td className="px-6 py-4 text-slate-500">{formatDate(app.appliedDate)}</td>
-                    <td className="px-6 py-4 text-slate-500">
-                      {app.deadline ? (
-                        <span className="inline-flex items-center gap-1 text-slate-600">
-                          <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                          {formatDate(app.deadline)}
-                        </span>
-                      ) : (
-                        '—'
-                      )}
+                    <td className="px-6 py-4 text-muted whitespace-nowrap">
+                      {formatDate(app.appliedDate)}
                     </td>
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-6 py-4 text-muted whitespace-nowrap">
+                      {app.deadline ? formatDate(app.deadline) : '—'}
+                    </td>
+                    <td className="px-6 py-4 text-right whitespace-nowrap">
                       <Link
                         to={`/applications/${app.id}`}
-                        className="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                        className="text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors"
                       >
                         View Details
                       </Link>
@@ -328,7 +408,7 @@ export const Dashboard: React.FC = () => {
             </table>
           </div>
         )}
-      </div>
+      </section>
 
       {/* Quick Add Modal */}
       <QuickAddModal

@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Create student account — Smart Career Tracker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "status-assessment": "#7c3aed",
+            "on-error": "#ffffff",
+            "surface-variant": "#e2e2e3",
+            "on-secondary-fixed": "#07006c",
+            "surface-tint": "#4d44e3",
+            "secondary-fixed-dim": "#c0c1ff",
+            "primary-fixed": "#e2dfff",
+            "on-primary-fixed": "#0f0069",
+            "brand-200": "#c7d2fe",
+            "surface-container-low": "#f3f3f4",
+            "background": "#f9f9fa",
+            "subtle": "#a1a1aa",
+            "secondary": "#4648d4",
+            "on-tertiary": "#ffffff",
+            "status-interview": "#d97706",
+            "on-tertiary-container": "#ffd2be",
+            "brand-50": "#eef2ff",
+            "status-applied": "#2563eb",
+            "inverse-on-surface": "#f0f1f2",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f9f9fa",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "secondary-container": "#6063ee",
+            "inverse-surface": "#2f3132",
+            "on-surface": "#1a1c1d",
+            "inverse-primary": "#c3c0ff",
+            "outline": "#777587",
+            "status-rejected": "#e11d48",
+            "brand-700": "#4338ca",
+            "surface-dim": "#dadadb",
+            "outline-variant": "#c7c4d8",
+            "primary": "#3525cd",
+            "surface-container-high": "#e8e8e9",
+            "on-primary-container": "#dad7ff",
+            "primary-container": "#4f46e5",
+            "line": "#e4e4e7",
+            "status-saved": "#71717a",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "on-background": "#1a1c1d",
+            "ink": "#18181b",
+            "brand-500": "#6366f1",
+            "on-error-container": "#93000a",
+            "status-offer": "#059669",
+            "on-surface-variant": "#464555",
+            "tertiary-container": "#a44100",
+            "primary-fixed-dim": "#c3c0ff",
+            "brand-100": "#e0e7ff",
+            "secondary-fixed": "#e1e0ff",
+            "brand-600": "#4f46e5",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary-fixed": "#ffdbcc",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#eeeeef",
+            "tertiary-fixed-dim": "#ffb695",
+            "status-withdrawn": "#a1a1aa",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#fffbff",
+            "on-tertiary-fixed": "#351000",
+            "error-container": "#ffdad6",
+            "brand-900": "#312e81",
+            "error": "#ba1a1a",
+            "tertiary": "#7e3000",
+            "surface": "#ffffff",
+            "canvas": "#f4f4f5",
+            "surface-container-highest": "#e2e2e3",
+            "muted": "#71717a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "sans": ["Inter", "system-ui", "sans-serif"],
+            "text-caption": ["Inter", "system-ui", "sans-serif"],
+            "text-body": ["Inter", "system-ui", "sans-serif"],
+            "text-title": ["Inter", "system-ui", "sans-serif"],
+            "text-body-medium": ["Inter", "system-ui", "sans-serif"],
+            "text-display": ["Inter", "system-ui", "sans-serif"]
+          },
+          "fontSize": {
+            "text-caption": [
+              "0.75rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.05em",
+                "fontWeight": "500"
+              }
+            ],
+            "text-body": [
+              "0.875rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "400"
+              }
+            ],
+            "text-title": [
+              "1.25rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "text-body-medium": [
+              "0.875rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "500"
+              }
+            ],
+            "text-display": [
+              "1.75rem",
+              {
+                "lineHeight": "2.125rem",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink font-sans text-text-body antialiased">
+<div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+<!-- Left Section: Brand, Value Proposition & Preview -->
+<section class="relative bg-surface border-b lg:border-b-0 lg:border-r border-line flex flex-col justify-between px-6 py-8 sm:px-10 lg:px-14 lg:py-10 overflow-hidden">
+<!-- Subtle radial indigo/purple ambient glow -->
+<div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-brand-500/10 blur-3xl"></div>
+<div aria-hidden="true" class="pointer-events-none absolute top-1/3 left-1/4 w-[360px] h-[360px] rounded-full bg-brand-600/5 blur-3xl"></div>
+<!-- Top: Brand Header -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center shadow-[0_1px_2px_rgb(24_24_27/0.08)]">
+<span aria-hidden="true" class="material-symbols-outlined text-on-primary" style="font-size: 20px;">work</span>
+</div>
+<div>
+<p class="font-semibold text-sm text-ink leading-tight">Smart Career Tracker</p>
+<p class="text-xs text-muted leading-tight">Application Manager</p>
+</div>
+</div>
+<!-- Center: Headline, Description & Visual Preview Card -->
+<div class="relative z-10 my-10 lg:my-0 max-w-lg">
+<h1 class="text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-[1.15]">
+          Start organizing your job and internship search in one place.
+        </h1>
+<p class="mt-4 text-sm sm:text-base text-muted leading-relaxed">
+          Built for university students and early-career engineers to track deadlines, interview stages, and offers with clarity.
+        </p>
+<!-- Minimal Visual Preview Card -->
+<div class="mt-8 bg-surface border border-line rounded-xl p-5 shadow-[0_8px_24px_rgb(24_24_27/0.05),0_1px_3px_rgb(24_24_27/0.04)]"><div class="flex items-center justify-between gap-3 mb-5">
+  <div>
+    <p class="text-sm font-semibold text-ink">Career Journey</p>
+    <p class="text-xs text-muted">From application to offer</p>
+  </div>
+  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium">
+    <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+    4 Stages
+  </span>
+</div>
+<div class="flex items-center justify-between gap-2">
+  <div class="flex flex-col items-center text-center gap-2 min-w-0">
+    <div class="w-9 h-9 rounded-lg bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center">
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size: 18px;">send</span>
+    </div>
+    <span class="text-xs font-medium text-ink">Applied</span>
+  </div>
+  <div class="flex-1 flex items-center justify-center -mt-5">
+    <div class="h-px w-full bg-line"></div>
+    <span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0 mx-0.5" style="font-size: 14px;">chevron_right</span>
+    <div class="h-px w-full bg-line"></div>
+  </div>
+  <div class="flex flex-col items-center text-center gap-2 min-w-0">
+    <div class="w-9 h-9 rounded-lg bg-brand-50 border border-brand-200 text-status-assessment flex items-center justify-center">
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size: 18px;">assignment</span>
+    </div>
+    <span class="text-xs font-medium text-ink">Assessment</span>
+  </div>
+  <div class="flex-1 flex items-center justify-center -mt-5">
+    <div class="h-px w-full bg-line"></div>
+    <span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0 mx-0.5" style="font-size: 14px;">chevron_right</span>
+    <div class="h-px w-full bg-line"></div>
+  </div>
+  <div class="flex flex-col items-center text-center gap-2 min-w-0">
+    <div class="w-9 h-9 rounded-lg bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center">
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size: 18px;">groups</span>
+    </div>
+    <span class="text-xs font-medium text-ink">Interview</span>
+  </div>
+  <div class="flex-1 flex items-center justify-center -mt-5">
+    <div class="h-px w-full bg-line"></div>
+    <span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0 mx-0.5" style="font-size: 14px;">chevron_right</span>
+    <div class="h-px w-full bg-line"></div>
+  </div>
+  <div class="flex flex-col items-center text-center gap-2 min-w-0">
+    <div class="w-9 h-9 rounded-lg bg-brand-600 text-on-primary flex items-center justify-center shadow-[0_1px_2px_rgb(24_24_27/0.08)]">
+      <span aria-hidden="true" class="material-symbols-outlined" style="font-size: 18px;">verified</span>
+    </div>
+    <span class="text-xs font-medium text-ink">Offer</span>
+  </div>
+</div></div>
+</div>
+<!-- Bottom: Subtle Footer -->
+<div class="relative z-10">
+<p class="text-xs text-subtle">Smart Career Tracker · Built for focused job searches</p>
+</div>
+</section>
+<!-- Right Section: Registration Form Card -->
+<main class="bg-canvas flex items-center justify-center px-4 py-10 sm:px-8">
+<div class="w-full max-w-md bg-surface border border-line rounded-xl shadow-[0_8px_24px_rgb(24_24_27/0.05),0_1px_3px_rgb(24_24_27/0.04)] p-6 sm:p-8">
+<div class="mb-6">
+<h2 class="text-xl font-bold text-ink tracking-tight">Create student account</h2>
+<p class="mt-1 text-sm text-muted">Start organizing your job and internship search in one place</p>
+</div>
+<form class="space-y-4" id="register-form" novalidate="">
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="full-name">Full Name</label>
+<div class="relative">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtle pointer-events-none select-none" style="font-size: 18px;">person</span>
+<input autocomplete="name" class="w-full pl-10 pr-3.5 py-2.5 bg-surface border border-line rounded-lg text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition-colors" id="full-name" name="fullName" placeholder="Alex Rivera" required="" type="text">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="email">Email Address</label>
+<div class="relative">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtle pointer-events-none select-none" style="font-size: 18px;">mail</span>
+<input autocomplete="email" class="w-full pl-10 pr-3.5 py-2.5 bg-surface border border-line rounded-lg text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition-colors" id="email" name="email" placeholder="alex@university.edu" required="" type="email">
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-ink mb-1.5" for="password">Password</label>
+<div class="relative">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-subtle pointer-events-none select-none" style="font-size: 18px;">lock</span>
+<input autocomplete="new-password" class="w-full pl-10 pr-10 py-2.5 bg-surface border border-line rounded-lg text-sm text-ink placeholder:text-subtle focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 transition-colors" id="password" name="password" placeholder="At least 8 chars with uppercase, number, symbol" required="" type="password">
+<button aria-label="Toggle password visibility" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-subtle hover:text-ink focus:outline-none focus:ring-2 focus:ring-brand-600/20 transition-colors" id="toggle-password" type="button">
+<span class="material-symbols-outlined block" id="toggle-password-icon" style="font-size: 18px;">visibility</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container-low border border-line rounded-lg p-3.5">
+<p class="text-xs font-semibold text-ink mb-2">Password Requirements:</p>
+<ul class="space-y-1.5" id="password-checklist">
+<li class="flex items-center gap-2 text-xs text-muted transition-colors" data-req="length">
+<span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0" style="font-size: 16px;">cancel</span>
+<span>At least 8 characters</span>
+</li>
+<li class="flex items-center gap-2 text-xs text-muted transition-colors" data-req="uppercase">
+<span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0" style="font-size: 16px;">cancel</span>
+<span>At least 1 uppercase letter (A-Z)</span>
+</li>
+<li class="flex items-center gap-2 text-xs text-muted transition-colors" data-req="number">
+<span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0" style="font-size: 16px;">cancel</span>
+<span>At least 1 number (0-9)</span>
+</li>
+<li class="flex items-center gap-2 text-xs text-muted transition-colors" data-req="special">
+<span aria-hidden="true" class="material-symbols-outlined text-subtle shrink-0" style="font-size: 16px;">cancel</span>
+<span>At least 1 special character (!@#$%^&amp;*...)</span>
+</li>
+</ul>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-on-primary text-sm font-medium shadow-[0_1px_2px_rgb(24_24_27/0.05)] focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2 active:scale-[0.99] transition-all" id="submit-btn" type="submit">
+<span>Create Account</span>
+<span aria-hidden="true" class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+</button>
+</form>
+<p class="mt-6 pt-5 border-t border-line text-center text-sm text-muted">
+        Already have an account?
+        <a class="font-medium text-brand-600 hover:text-brand-700 transition-colors" href="#">Sign in</a>
+</p>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const passwordInput = document.getElementById('password');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const checklist = document.getElementById('password-checklist');
+
+      const rules = {
+        length: (val) => val.length >= 8,
+        uppercase: (val) => /[A-Z]/.test(val),
+        number: (val) => /[0-9]/.test(val),
+        special: (val) => /[!@#$%^&*(),.?":{}|<>_\-\\[\]/~`+=;]/.test(val)
+      };
+
+      function updateChecklist() {
+        const val = passwordInput.value;
+        Object.keys(rules).forEach((key) => {
+          const item = checklist.querySelector(`[data-req="${key}"]`);
+          const icon = item.querySelector('.material-symbols-outlined');
+          const passed = rules[key](val);
+
+          if (passed) {
+            item.classList.remove('text-muted');
+            item.classList.add('text-ink');
+            icon.textContent = 'check_circle';
+            icon.classList.remove('text-subtle');
+            icon.classList.add('text-status-offer');
+          } else {
+            item.classList.remove('text-ink');
+            item.classList.add('text-muted');
+            icon.textContent = 'cancel';
+            icon.classList.remove('text-status-offer');
+            icon.classList.add('text-subtle');
+          }
+        });
+      }
+
+      passwordInput.addEventListener('input', updateChecklist);
+
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+
+
+</body></html>

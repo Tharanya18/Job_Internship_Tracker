@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { Trash2, X, AlertTriangle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { Application } from '../../types';
+import { Button, Modal, Select, Textarea } from '../ui';
 
 interface DeleteConfirmModalProps {
   application: Application | null;
@@ -24,12 +25,20 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   onClose,
   onConfirm,
 }) => {
-  if (!isOpen || !application) return null;
-
   const [selectedReason, setSelectedReason] = useState(predefinedReasons[0]);
   const [customReason, setCustomReason] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setSelectedReason(predefinedReasons[0]);
+      setCustomReason('');
+      setError('');
+    }
+  }, [isOpen, application]);
+
+  if (!isOpen || !application) return null;
 
   const handleConfirm = async () => {
     setError('');
@@ -50,90 +59,61 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-gray-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden border border-gray-200">
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
-          <div className="flex items-center space-x-2 text-rose-600">
-            <div className="p-2 bg-rose-50 rounded-lg">
-              <Trash2 className="w-5 h-5" />
-            </div>
-            <h3 className="text-lg font-bold text-gray-900">Delete Application</h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition"
-          >
-            <X className="w-5 h-5" />
-          </button>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Delete Application"
+      description={`${application.companyName} — ${application.jobRole}`}
+      size="sm"
+      footer={
+        <>
+          <Button variant="outline" onClick={onClose} disabled={isSubmitting}>
+            Cancel
+          </Button>
+          <Button variant="danger" loading={isSubmitting} onClick={handleConfirm}>
+            {isSubmitting ? 'Deleting...' : 'Confirm Delete'}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs flex gap-2.5">
+          <AlertTriangle className="w-4 h-4 text-status-interview shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            Are you sure you want to remove <strong>{application.companyName}</strong> (
+            {application.jobRole})? The application will be removed, while status history
+            records remain archived for audit tracking.
+          </p>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs flex space-x-2">
-            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
-            <p>
-              Are you sure you want to remove <strong>{application.companyName}</strong> (
-              {application.jobRole})? The application will be deleted, but your status history
-              timeline will be permanently archived for audit tracking.
-            </p>
+        {error && (
+          <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-status-rejected text-xs font-medium">
+            {error}
           </div>
+        )}
 
-          {error && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-800 text-xs font-medium">
-              {error}
-            </div>
-          )}
+        <Select
+          label="Reason for Deletion *"
+          value={selectedReason}
+          onChange={(e) => setSelectedReason(e.target.value)}
+        >
+          {predefinedReasons.map((reason) => (
+            <option key={reason} value={reason}>
+              {reason}
+            </option>
+          ))}
+        </Select>
 
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">
-              Reason for Deletion *
-            </label>
-            <select
-              value={selectedReason}
-              onChange={(e) => setSelectedReason(e.target.value)}
-              className="block w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
-            >
-              {predefinedReasons.map((reason) => (
-                <option key={reason} value={reason}>
-                  {reason}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {selectedReason.startsWith('Other') && (
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-1">
-                Specify Reason
-              </label>
-              <textarea
-                rows={2}
-                placeholder="Enter details for the deletion..."
-                value={customReason}
-                onChange={(e) => setCustomReason(e.target.value)}
-                className="block w-full px-3 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-rose-500 focus:border-rose-500"
-              />
-            </div>
-          )}
-
-          <div className="pt-2 flex justify-end space-x-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-4 py-2 border border-gray-300 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              disabled={isSubmitting}
-              className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold shadow-sm disabled:opacity-50 transition"
-            >
-              {isSubmitting ? 'Deleting...' : 'Confirm Delete'}
-            </button>
-          </div>
-        </div>
+        {selectedReason.startsWith('Other') && (
+          <Textarea
+            label="Specify Reason"
+            rows={2}
+            placeholder="Enter details for the deletion..."
+            value={customReason}
+            onChange={(e) => setCustomReason(e.target.value)}
+          />
+        )}
       </div>
-    </div>
+    </Modal>
   );
 };

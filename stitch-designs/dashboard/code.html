@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Career Tracker — Dashboard Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "brand-200": "#c7d2fe",
+            "brand-900": "#312e81",
+            "outline-variant": "#c7c4d8",
+            "background": "#f9f9fa",
+            "tertiary-container": "#a44100",
+            "on-primary-fixed-variant": "#3323cc",
+            "surface": "#ffffff",
+            "surface-container-highest": "#e2e2e3",
+            "status-offer": "#059669",
+            "ink": "#18181b",
+            "surface-container-high": "#e8e8e9",
+            "on-secondary-container": "#fffbff",
+            "line": "#e4e4e7",
+            "primary-fixed-dim": "#c3c0ff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "brand-500": "#6366f1",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "status-rejected": "#e11d48",
+            "subtle": "#a1a1aa",
+            "on-primary-fixed": "#0f0069",
+            "tertiary-fixed-dim": "#ffb695",
+            "on-secondary": "#ffffff",
+            "brand-700": "#4338ca",
+            "on-secondary-fixed": "#07006c",
+            "tertiary-fixed": "#ffdbcc",
+            "on-surface": "#1a1c1d",
+            "brand-100": "#e0e7ff",
+            "primary-fixed": "#e2dfff",
+            "secondary-fixed": "#e1e0ff",
+            "status-withdrawn": "#a1a1aa",
+            "on-error": "#ffffff",
+            "surface-dim": "#dadadb",
+            "secondary": "#4648d4",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#c0c1ff",
+            "inverse-surface": "#2f3132",
+            "on-primary-container": "#dad7ff",
+            "on-primary": "#ffffff",
+            "status-assessment": "#7c3aed",
+            "surface-variant": "#e2e2e3",
+            "surface-bright": "#f9f9fa",
+            "inverse-on-surface": "#f0f1f2",
+            "on-tertiary-fixed": "#351000",
+            "surface-tint": "#4d44e3",
+            "tertiary": "#7e3000",
+            "on-tertiary-container": "#ffd2be",
+            "surface-container-low": "#f3f3f4",
+            "on-tertiary": "#ffffff",
+            "status-interview": "#d97706",
+            "secondary-container": "#6063ee",
+            "status-applied": "#2563eb",
+            "primary": "#3525cd",
+            "inverse-primary": "#c3c0ff",
+            "on-background": "#1a1c1d",
+            "primary-container": "#4f46e5",
+            "muted": "#71717a",
+            "surface-container": "#eeeeef",
+            "brand-50": "#eef2ff",
+            "status-saved": "#71717a",
+            "on-surface-variant": "#464555",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "brand-600": "#4f46e5",
+            "outline": "#777587",
+            "canvas": "#f4f4f5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "text-display": ["Inter, system-ui, sans-serif"],
+            "text-caption": ["Inter, system-ui, sans-serif"],
+            "text-body-medium": ["Inter, system-ui, sans-serif"],
+            "text-body": ["Inter, system-ui, sans-serif"],
+            "text-title": ["Inter, system-ui, sans-serif"]
+          },
+          "fontSize": {
+            "text-display": ["1.75rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "text-caption": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "text-body-medium": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "500" }],
+            "text-body": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "text-title": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .shadow-card {
+      box-shadow: 0 1px 2px rgb(24 24 27 / 0.05), 0 1px 1px rgb(24 24 27 / 0.04);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink min-h-screen flex flex-col md:flex-row">
+<!-- Mobile Header -->
+<header class="md:hidden bg-surface sticky top-0 z-50 px-4 h-16 flex items-center justify-between shadow-card">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-brand-600 flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<span class="font-text-title text-text-title text-ink font-bold tracking-tight">Smart Career Tracker</span>
+</div>
+<button class="p-2 rounded-xl text-muted hover:bg-surface-container-low hover:text-ink transition-all duration-150" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Left Sidebar (240px) -->
+<aside class="hidden md:flex md:w-60 md:flex-col md:fixed md:inset-y-0 bg-background border-r border-line z-40">
+<!-- Brand Header -->
+<div class="px-5 pt-6 pb-5 flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-brand-600 flex items-center justify-center text-on-primary shrink-0 shadow-card">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">work</span>
+</div>
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink font-semibold leading-tight truncate">Smart Career Tracker</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal">Application Manager</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 px-3 py-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface shadow-card text-brand-600 font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:bg-surface-container-low hover:text-ink font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">assignment</span>
+<span>Applications</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-ink font-text-caption text-text-caption tracking-normal">9</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:bg-surface-container-low hover:text-ink font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl">event_upcoming</span>
+<span>Reminders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted hover:bg-surface-container-low hover:text-ink font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span>Analytics</span>
+</a>
+</nav>
+<!-- Bottom Pinned Section -->
+<div class="p-3 border-t border-line space-y-2">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-muted hover:bg-surface-container-low hover:text-ink font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span>Notifications</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error text-on-error font-text-caption text-text-caption tracking-normal">8</span>
+</a>
+<!-- Profile Card -->
+<div class="flex items-center justify-between p-2.5 rounded-xl bg-surface border border-line shadow-card">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-text-body-medium text-text-body-medium shrink-0">
+            AD
+          </div>
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink truncate">Alex Demo Student</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal truncate">CS Undergrad '26</div>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-muted hover:bg-surface-container-low hover:text-ink transition-all duration-150 shrink-0" title="Sign out" type="button">
+<span class="material-symbols-outlined text-lg">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:pl-60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+<!-- Header Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<h1 class="font-text-display text-text-display text-ink">Dashboard Overview</h1>
+<p class="font-text-body text-text-body text-muted mt-1">Track your job application pipeline, immediate deadlines, and interview progress.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-ink border border-line font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-lg text-brand-600">auto_awesome</span>
+<span>Load Demo Portfolio</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface-container-low text-ink border border-line shadow-card font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-lg text-muted">view_kanban</span>
+<span>Kanban Board</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-on-primary shadow-card font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-600 focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Quick Add</span>
+</button>
+</div>
+</div>
+<!-- KPI Metric Row (4-column grid) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1: Total Applications -->
+<div class="bg-surface rounded-xl border border-line shadow-card p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-text-body-medium text-text-body-medium text-muted">Total Applications</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low text-muted flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">folder_open</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2.5">
+<span class="font-text-display text-text-display text-ink">9</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-muted font-text-caption text-text-caption tracking-normal">Active</span>
+</div>
+<p class="mt-2 font-text-caption text-text-caption text-muted tracking-normal">All submitted &amp; tracked jobs</p>
+</div>
+<!-- KPI 2: In Progress -->
+<div class="bg-surface rounded-xl border border-line shadow-card p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-text-body-medium text-text-body-medium text-muted">In Progress</span>
+<span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">trending_up</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2.5">
+<span class="font-text-display text-text-display text-ink">6</span>
+<span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-600 font-text-caption text-text-caption tracking-normal">66.7%</span>
+</div>
+<p class="mt-2 font-text-caption text-text-caption text-muted tracking-normal">Active assessment &amp; interview pipeline</p>
+</div>
+<!-- KPI 3: Interviews Scheduled -->
+<div class="bg-surface rounded-xl border border-line shadow-card p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-text-body-medium text-text-body-medium text-muted">Interviews Scheduled</span>
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed text-status-interview flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">calendar_month</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2.5">
+<span class="font-text-display text-text-display text-ink">3</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-status-interview font-text-caption text-text-caption tracking-normal">Upcoming</span>
+</div>
+<p class="mt-2 font-text-caption text-text-caption text-muted tracking-normal">Current interview rounds</p>
+</div>
+<!-- KPI 4: Offers Received -->
+<div class="bg-surface rounded-xl border border-line shadow-card p-5 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-text-body-medium text-text-body-medium text-muted">Offers Received</span>
+<span class="w-8 h-8 rounded-lg bg-surface-container-low text-status-offer flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">verified</span>
+</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2.5">
+<span class="font-text-display text-text-display text-ink">1</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-status-offer font-text-caption text-text-caption tracking-normal">11.1%</span>
+</div>
+<p class="mt-2 font-text-caption text-text-caption text-muted tracking-normal">Celebration milestones</p>
+</div>
+</section>
+<!-- Middle Row (Asymmetric 12-column grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left (7 cols): Conversion Insights & Pipeline Velocity -->
+<div class="lg:col-span-7 bg-surface rounded-xl border border-line shadow-card p-6 flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-text-title text-text-title text-ink">Conversion Insights</h2>
+<p class="font-text-body text-text-body text-muted mt-0.5">Pipeline velocity across active application stages</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 text-brand-600 font-text-caption text-text-caption tracking-normal self-start">
+<span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+              Fall 2026 Cycle
+            </span>
+</div>
+<!-- Vertical Bar Chart -->
+<div class="my-6 pt-4">
+<div class="grid grid-cols-4 gap-4 sm:gap-6 items-end h-52 px-2">
+<!-- Bar 1: Applied (9) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-text-body-medium text-text-body-medium text-ink mb-2">9</span>
+<div class="w-full max-w-[56px] h-40 bg-surface-container-low rounded-t-xl flex items-end overflow-hidden">
+<div class="w-full bg-brand-500 rounded-t-xl transition-all duration-300 group-hover:bg-brand-600" style="height: 100%;"></div>
+</div>
+<span class="mt-3 font-text-caption text-text-caption text-muted tracking-normal">Applied</span>
+</div>
+<!-- Bar 2: Assessment (6) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-text-body-medium text-text-body-medium text-ink mb-2">6</span>
+<div class="w-full max-w-[56px] h-40 bg-surface-container-low rounded-t-xl flex items-end overflow-hidden">
+<div class="w-full bg-status-assessment rounded-t-xl transition-all duration-300 opacity-90 group-hover:opacity-100" style="height: 67%;"></div>
+</div>
+<span class="mt-3 font-text-caption text-text-caption text-muted tracking-normal">Assessment</span>
+</div>
+<!-- Bar 3: Interview (3) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-text-body-medium text-text-body-medium text-ink mb-2">3</span>
+<div class="w-full max-w-[56px] h-40 bg-surface-container-low rounded-t-xl flex items-end overflow-hidden">
+<div class="w-full bg-brand-600 rounded-t-xl transition-all duration-300 group-hover:bg-brand-700" style="height: 33%;"></div>
+</div>
+<span class="mt-3 font-text-caption text-text-caption text-muted tracking-normal">Interview</span>
+</div>
+<!-- Bar 4: Offer (1) -->
+<div class="flex flex-col items-center h-full justify-end group">
+<span class="font-text-body-medium text-text-body-medium text-ink mb-2">1</span>
+<div class="w-full max-w-[56px] h-40 bg-surface-container-low rounded-t-xl flex items-end overflow-hidden">
+<div class="w-full bg-status-offer rounded-t-xl transition-all duration-300 opacity-90 group-hover:opacity-100" style="height: 14%;"></div>
+</div>
+<span class="mt-3 font-text-caption text-text-caption text-muted tracking-normal">Offer</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container text-ink font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-lg text-brand-600">analytics</span>
+<span>View Detailed Analytics</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-brand-600 hover:bg-brand-50 font-text-body-medium text-text-body-medium active:scale-[0.98] transition-all duration-150" type="button">
+<span>Manage All Applications</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right (5 cols): Approaching Deadlines -->
+<div class="lg:col-span-5 bg-surface rounded-xl border border-line shadow-card p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-text-title text-text-title text-ink">Approaching Deadlines</h2>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-muted font-text-caption text-text-caption tracking-normal">Next 7 Days</span>
+</div>
+<!-- Deadline Cards -->
+<div class="space-y-3">
+<!-- Item 1: Amazon -->
+<div class="relative overflow-hidden rounded-xl border border-line bg-surface p-3.5 pl-4 hover:bg-surface-container-low transition-colors duration-150">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-rejected"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink">Amazon</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal truncate">Software Development Engineer I (AWS)</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-low text-status-assessment font-text-caption text-text-caption tracking-normal shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-status-assessment"></span>
+                    Assessment
+                  </span>
+</div>
+<div class="mt-2 flex items-center gap-1.5 font-text-caption text-text-caption text-status-rejected tracking-normal">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>Overdue by 6 days (Nov 28, 2026)</span>
+</div>
+</div>
+<!-- Item 2: Atlassian -->
+<div class="relative overflow-hidden rounded-xl border border-line bg-surface p-3.5 pl-4 hover:bg-surface-container-low transition-colors duration-150">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-rejected"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink">Atlassian</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal truncate">Site Reliability Engineering Intern</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-brand-50 text-status-applied font-text-caption text-text-caption tracking-normal shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-status-applied"></span>
+                    Applied
+                  </span>
+</div>
+<div class="mt-2 flex items-center gap-1.5 font-text-caption text-text-caption text-status-rejected tracking-normal">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>Overdue by 2 days (Dec 2, 2026)</span>
+</div>
+</div>
+<!-- Item 3: Infosys -->
+<div class="relative overflow-hidden rounded-xl border border-line bg-surface p-3.5 pl-4 hover:bg-surface-container-low transition-colors duration-150">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-interview"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink">Infosys</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal truncate">Specialist Programmer</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-tertiary-fixed text-status-interview font-text-caption text-text-caption tracking-normal shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-status-interview"></span>
+                    Interview
+                  </span>
+</div>
+<div class="mt-2 flex items-center gap-1.5 font-text-caption text-text-caption text-status-interview tracking-normal">
+<span class="material-symbols-outlined text-sm">event</span>
+<span>Due Tomorrow (Dec 5, 2026)</span>
+</div>
+</div>
+<!-- Item 4: Zoho Corporation -->
+<div class="relative overflow-hidden rounded-xl border border-line bg-surface p-3.5 pl-4 hover:bg-surface-container-low transition-colors duration-150">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-saved"></div>
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="font-text-body-medium text-text-body-medium text-ink">Zoho Corporation</div>
+<div class="font-text-caption text-text-caption text-muted tracking-normal truncate">Product Developer</div>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-low text-status-saved font-text-caption text-text-caption tracking-normal shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-status-saved"></span>
+                    Saved
+                  </span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-line">
+<a class="inline-flex items-center gap-1.5 font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" href="#">
+<span>View all applications in tracker</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Bottom Row: Recent Applications Table -->
+<section class="bg-surface rounded-xl border border-line shadow-card overflow-hidden">
+<div class="px-6 py-5 border-b border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="font-text-title text-text-title text-ink">Recent Applications</h2>
+<p class="font-text-body text-text-body text-muted mt-0.5">Your most recently updated job applications</p>
+</div>
+<a class="inline-flex items-center gap-1.5 font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" href="#">
+<span>View all (9)</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background border-b border-line">
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted">COMPANY</th>
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted">ROLE</th>
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted">STATUS</th>
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted">APPLIED DATE</th>
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted">DEADLINE</th>
+<th class="px-6 py-3 font-text-caption text-text-caption text-muted text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-line">
+<!-- Row 1: Atlassian -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4 font-text-body-medium text-text-body-medium text-ink whitespace-nowrap">Atlassian</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Site Reliability Engineering Intern</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-status-applied font-text-caption text-text-caption tracking-normal">
+<span class="w-1.5 h-1.5 rounded-full bg-status-applied"></span>
+                    Applied
+                  </span>
+</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Nov 18, 2026</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Dec 2, 2026</td>
+<td class="px-6 py-4 text-right whitespace-nowrap">
+<button class="font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" type="button">View Details</button>
+</td>
+</tr>
+<!-- Row 2: Freshworks -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4 font-text-body-medium text-text-body-medium text-ink whitespace-nowrap">Freshworks</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Frontend Engineering Intern</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-status-rejected font-text-caption text-text-caption tracking-normal">
+<span class="w-1.5 h-1.5 rounded-full bg-status-rejected"></span>
+                    Rejected
+                  </span>
+</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Oct 20, 2026</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">—</td>
+<td class="px-6 py-4 text-right whitespace-nowrap">
+<button class="font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" type="button">View Details</button>
+</td>
+</tr>
+<!-- Row 3: Infosys -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4 font-text-body-medium text-text-body-medium text-ink whitespace-nowrap">Infosys</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Specialist Programmer</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-status-interview font-text-caption text-text-caption tracking-normal">
+<span class="w-1.5 h-1.5 rounded-full bg-status-interview"></span>
+                    Interview
+                  </span>
+</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Nov 5, 2026</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Dec 5, 2026</td>
+<td class="px-6 py-4 text-right whitespace-nowrap">
+<button class="font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" type="button">View Details</button>
+</td>
+</tr>
+<!-- Row 4: Zoho Corporation -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4 font-text-body-medium text-text-body-medium text-ink whitespace-nowrap">Zoho Corporation</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Product Developer</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low text-status-saved font-text-caption text-text-caption tracking-normal">
+<span class="w-1.5 h-1.5 rounded-full bg-status-saved"></span>
+                    Saved
+                  </span>
+</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Nov 20, 2026</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Dec 10, 2026</td>
+<td class="px-6 py-4 text-right whitespace-nowrap">
+<button class="font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" type="button">View Details</button>
+</td>
+</tr>
+<!-- Row 5: Microsoft -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-4 font-text-body-medium text-text-body-medium text-ink whitespace-nowrap">Microsoft</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Software Engineer (Azure Core)</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 text-status-applied font-text-caption text-text-caption tracking-normal">
+<span class="w-1.5 h-1.5 rounded-full bg-status-applied"></span>
+                    Applied
+                  </span>
+</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Nov 14, 2026</td>
+<td class="px-6 py-4 font-text-body text-text-body text-muted whitespace-nowrap">Dec 20, 2026</td>
+<td class="px-6 py-4 text-right whitespace-nowrap">
+<button class="font-text-body-medium text-text-body-medium text-brand-600 hover:text-brand-700 transition-colors duration-150" type="button">View Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</body></html>

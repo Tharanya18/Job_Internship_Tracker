@@ -5,35 +5,47 @@ interface OverviewCardProps {
   title: string;
   value: number | string;
   subtitle?: string;
+  badgeText?: string;
   icon: LucideIcon;
-  variant?: 'blue' | 'indigo' | 'amber' | 'emerald' | 'purple';
+  variant?: 'neutral' | 'blue' | 'indigo' | 'amber' | 'emerald' | 'purple';
 }
 
 const variantStyles = {
+  neutral: {
+    iconBg: 'bg-surface-container-low',
+    iconColor: 'text-muted',
+    badgeBg: 'bg-surface-container-low',
+    badgeText: 'text-muted',
+  },
   blue: {
-    bg: 'bg-blue-50',
-    iconColor: 'text-blue-600',
-    borderColor: 'border-blue-100',
+    iconBg: 'bg-brand-50',
+    iconColor: 'text-brand-600',
+    badgeBg: 'bg-brand-50',
+    badgeText: 'text-brand-600',
   },
   indigo: {
-    bg: 'bg-indigo-50',
-    iconColor: 'text-indigo-600',
-    borderColor: 'border-indigo-100',
+    iconBg: 'bg-brand-50',
+    iconColor: 'text-brand-600',
+    badgeBg: 'bg-brand-50',
+    badgeText: 'text-brand-600',
   },
   amber: {
-    bg: 'bg-amber-50',
-    iconColor: 'text-amber-600',
-    borderColor: 'border-amber-100',
+    iconBg: 'bg-tertiary-fixed',
+    iconColor: 'text-status-interview',
+    badgeBg: 'bg-tertiary-fixed',
+    badgeText: 'text-status-interview',
   },
   emerald: {
-    bg: 'bg-emerald-50',
-    iconColor: 'text-emerald-600',
-    borderColor: 'border-emerald-100',
+    iconBg: 'bg-emerald-50',
+    iconColor: 'text-status-offer',
+    badgeBg: 'bg-emerald-50',
+    badgeText: 'text-status-offer',
   },
   purple: {
-    bg: 'bg-purple-50',
-    iconColor: 'text-purple-600',
-    borderColor: 'border-purple-100',
+    iconBg: 'bg-violet-50',
+    iconColor: 'text-status-assessment',
+    badgeBg: 'bg-violet-50',
+    badgeText: 'text-status-assessment',
   },
 };
 
@@ -41,23 +53,35 @@ export const OverviewCard: React.FC<OverviewCardProps> = ({
   title,
   value,
   subtitle,
+  badgeText,
   icon: Icon,
-  variant = 'blue',
+  variant = 'neutral',
 }) => {
   const styles = variantStyles[variant];
 
   return (
-    <div className={`p-6 rounded-xl border ${styles.borderColor} bg-white shadow-sm hover:shadow-md transition-shadow`}>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <p className="mt-2 text-3xl font-bold text-slate-900 tracking-tight">{value}</p>
-          {subtitle && <p className="mt-1 text-xs text-slate-500">{subtitle}</p>}
-        </div>
-        <div className={`p-3 rounded-xl ${styles.bg}`}>
-          <Icon className={`w-6 h-6 ${styles.iconColor}`} />
-        </div>
+    <div className="bg-surface rounded-xl border border-line shadow-card p-5 flex flex-col justify-between hover:border-zinc-300 transition-colors">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-sm font-medium text-muted">{title}</span>
+        <span
+          className={`w-8 h-8 rounded-lg ${styles.iconBg} ${styles.iconColor} flex items-center justify-center shrink-0`}
+        >
+          <Icon className="w-4 h-4" />
+        </span>
       </div>
+
+      <div className="mt-3 flex items-baseline gap-2.5">
+        <span className="text-display text-ink tabular-nums">{value}</span>
+        {badgeText && (
+          <span
+            className={`px-2 py-0.5 rounded-full text-xs font-medium ${styles.badgeBg} ${styles.badgeText}`}
+          >
+            {badgeText}
+          </span>
+        )}
+      </div>
+
+      {subtitle && <p className="mt-2 text-xs text-muted">{subtitle}</p>}
     </div>
   );
 };

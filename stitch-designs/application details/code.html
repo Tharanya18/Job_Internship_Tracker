@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atlassian — Application Details | Smart Career Tracker</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e2e2e3",
+            "status-offer": "#059669",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#7b2f00",
+            "canvas": "#f4f4f5",
+            "on-secondary-fixed": "#07006c",
+            "surface-variant": "#e2e2e3",
+            "tertiary-fixed-dim": "#ffb695",
+            "brand-700": "#4338ca",
+            "outline-variant": "#c7c4d8",
+            "on-surface-variant": "#464555",
+            "surface-tint": "#4d44e3",
+            "on-tertiary-container": "#ffd2be",
+            "status-rejected": "#e11d48",
+            "on-surface": "#1a1c1d",
+            "line": "#e4e4e7",
+            "brand-600": "#4f46e5",
+            "surface-bright": "#f9f9fa",
+            "on-primary-fixed": "#0f0069",
+            "brand-900": "#312e81",
+            "on-primary-fixed-variant": "#3323cc",
+            "inverse-primary": "#c3c0ff",
+            "secondary-fixed": "#e1e0ff",
+            "on-tertiary": "#ffffff",
+            "subtle": "#a1a1aa",
+            "surface-container-high": "#e8e8e9",
+            "secondary-container": "#6063ee",
+            "background": "#f9f9fa",
+            "secondary": "#4648d4",
+            "on-primary-container": "#dad7ff",
+            "status-applied": "#2563eb",
+            "on-error": "#ffffff",
+            "on-background": "#1a1c1d",
+            "on-tertiary-fixed": "#351000",
+            "primary-fixed-dim": "#c3c0ff",
+            "inverse-surface": "#2f3132",
+            "outline": "#777587",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "status-interview": "#d97706",
+            "primary-fixed": "#e2dfff",
+            "on-primary": "#ffffff",
+            "ink": "#18181b",
+            "tertiary-fixed": "#ffdbcc",
+            "status-assessment": "#7c3aed",
+            "tertiary-container": "#a44100",
+            "tertiary": "#7e3000",
+            "surface": "#ffffff",
+            "on-secondary-fixed-variant": "#2f2ebe",
+            "status-withdrawn": "#a1a1aa",
+            "brand-500": "#6366f1",
+            "surface-container": "#eeeeef",
+            "surface-dim": "#dadadb",
+            "inverse-on-surface": "#f0f1f2",
+            "error": "#ba1a1a",
+            "muted": "#71717a",
+            "secondary-fixed-dim": "#c0c1ff",
+            "status-saved": "#71717a",
+            "surface-container-low": "#f3f3f4",
+            "surface-container-lowest": "#ffffff",
+            "brand-200": "#c7d2fe",
+            "on-error-container": "#93000a",
+            "primary": "#3525cd",
+            "primary-container": "#4f46e5",
+            "brand-50": "#eef2ff",
+            "brand-100": "#e0e7ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "text-body-medium": ["Inter, system-ui, sans-serif"],
+            "text-title": ["Inter, system-ui, sans-serif"],
+            "text-body": ["Inter, system-ui, sans-serif"],
+            "text-caption": ["Inter, system-ui, sans-serif"],
+            "text-display": ["Inter, system-ui, sans-serif"]
+          },
+          "fontSize": {
+            "text-body-medium": [
+              "0.875rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "500"
+              }
+            ],
+            "text-title": [
+              "1.25rem",
+              {
+                "lineHeight": "1.75rem",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "text-body": [
+              "0.875rem",
+              {
+                "lineHeight": "1.25rem",
+                "fontWeight": "400"
+              }
+            ],
+            "text-caption": [
+              "0.75rem",
+              {
+                "lineHeight": "1rem",
+                "letterSpacing": "0.05em",
+                "fontWeight": "500"
+              }
+            ],
+            "text-display": [
+              "1.75rem",
+              {
+                "lineHeight": "2.125rem",
+                "letterSpacing": "-0.03em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .shadow-card {
+      box-shadow: 0 1px 2px rgb(24 24 27 / 0.05), 0 1px 1px rgb(24 24 27 / 0.04);
+    }
+    .shadow-overlay {
+      box-shadow: 0 20px 40px -12px rgb(24 24 27 / 0.18), 0 8px 16px -8px rgb(24 24 27 / 0.12);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen flex">
+<!-- Fixed Left Sidebar -->
+<aside class="w-64 bg-surface border-r border-line fixed inset-y-0 left-0 z-40 flex flex-col justify-between">
+<div>
+<!-- Brand Header -->
+<div class="px-5 py-5 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-brand-600 text-on-primary flex items-center justify-center shrink-0 shadow-card">
+<span class="material-symbols-outlined text-[20px]">work</span>
+</div>
+<div class="min-w-0">
+<div class="text-text-body-medium font-text-body-medium font-semibold text-ink truncate">Smart Career Tracker</div>
+<div class="text-text-caption font-text-caption text-muted truncate tracking-normal">Application Manager</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Sidebar Navigation" class="px-3 mt-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-body-medium font-text-body-medium text-muted hover:bg-surface-container-low hover:text-ink transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-brand-50 text-brand-600 text-text-body-medium font-text-body-medium transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Applications</span>
+</div>
+<span class="px-2 py-0.5 text-text-caption font-text-caption bg-surface text-brand-600 rounded-full border border-brand-200 tracking-normal">9</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-body-medium font-text-body-medium text-muted hover:bg-surface-container-low hover:text-ink transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">event_note</span>
+<span>Reminders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-body-medium font-text-body-medium text-muted hover:bg-surface-container-low hover:text-ink transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Section -->
+<div class="p-3 border-t border-line space-y-2">
+<a class="flex items-center justify-between px-3 py-2.5 rounded-xl text-text-body-medium font-text-body-medium text-muted hover:bg-surface-container-low hover:text-ink transition-colors" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span>Notifications</span>
+</div>
+<span class="w-5 h-5 flex items-center justify-center rounded-full bg-status-rejected text-on-primary text-[11px] font-semibold">8</span>
+</a>
+<!-- User Profile Card -->
+<div class="p-2.5 rounded-xl border border-line bg-surface flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-full bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center text-text-caption font-text-caption font-semibold shrink-0 tracking-normal">
+            AD
+          </div>
+<div class="min-w-0">
+<div class="text-text-body-medium font-text-body-medium text-ink truncate">Alex Demo Student</div>
+<div class="text-text-caption font-text-caption text-muted truncate tracking-normal">CS Undergrad '26</div>
+</div>
+</div>
+<button class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-surface-container-low transition-colors shrink-0" title="Sign out" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen">
+<div class="max-w-7xl mx-auto px-8 py-8 space-y-6">
+<!-- 1. Top Action Bar -->
+<header class="flex flex-wrap items-center justify-between gap-4">
+<a class="inline-flex items-center gap-2 text-text-body-medium font-text-body-medium text-muted hover:text-ink transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-0.5">arrow_back</span>
+<span>Back to Applications</span>
+</a>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-brand-200 bg-surface text-brand-600 hover:bg-brand-50 text-text-body-medium font-text-body-medium transition-all active:scale-[0.98] shadow-card" onclick="showToast('AI Email Drafter opened for Atlassian')" type="button">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>AI Email Drafter</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-on-primary text-text-body-medium font-text-body-medium transition-all active:scale-[0.98] shadow-card" onclick="toggleStageMenu()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_circle_right</span>
+<span>Update Stage</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-line bg-surface text-status-rejected hover:bg-error-container/40 hover:border-status-rejected/40 text-text-body-medium font-text-body-medium transition-all active:scale-[0.98]" onclick="showToast('Delete confirmation required')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Delete</span>
+</button>
+</div>
+</header>
+<!-- 2. Hero Application Header Card -->
+<section class="bg-surface border border-line rounded-xl shadow-card p-6 md:p-8 space-y-6">
+<!-- Top Row: Monogram, Company & Role, Status Pill -->
+<div class="flex flex-wrap items-start justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center text-text-display font-text-display shrink-0">
+              A
+            </div>
+<div>
+<h1 class="text-text-display font-text-display text-ink">Atlassian</h1>
+<p class="text-text-body font-text-body text-muted mt-0.5">Site Reliability Engineering Intern</p>
+</div>
+</div>
+<!-- Interactive Status Dropdown Pill -->
+<div class="relative">
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-status-applied text-text-body-medium font-text-body-medium hover:bg-brand-100 transition-colors" id="statusDropdownBtn" onclick="toggleStageMenu()" type="button">
+<span class="w-2 h-2 rounded-full bg-status-applied" id="statusDot"></span>
+<span id="statusLabel">Applied</span>
+<span class="material-symbols-outlined text-[16px] text-muted">expand_more</span>
+</button>
+<!-- Dropdown Menu -->
+<div class="hidden absolute right-0 mt-2 w-48 bg-surface border border-line rounded-xl shadow-overlay py-1.5 z-30" id="stageMenu">
+<button class="w-full px-3.5 py-2 text-left text-text-body font-text-body text-ink hover:bg-surface-container-low flex items-center gap-2.5" onclick="setStage('Saved', 'bg-status-saved', 'text-status-saved')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-saved"></span> Saved
+              </button>
+<button class="w-full px-3.5 py-2 text-left text-text-body font-text-body text-ink hover:bg-surface-container-low flex items-center gap-2.5" onclick="setStage('Applied', 'bg-status-applied', 'text-status-applied')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-applied"></span> Applied
+              </button>
+<button class="w-full px-3.5 py-2 text-left text-text-body font-text-body text-ink hover:bg-surface-container-low flex items-center gap-2.5" onclick="setStage('Assessment', 'bg-status-assessment', 'text-status-assessment')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-assessment"></span> Assessment
+              </button>
+<button class="w-full px-3.5 py-2 text-left text-text-body font-text-body text-ink hover:bg-surface-container-low flex items-center gap-2.5" onclick="setStage('Interview', 'bg-status-interview', 'text-status-interview')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-interview"></span> Interview
+              </button>
+<button class="w-full px-3.5 py-2 text-left text-text-body font-text-body text-ink hover:bg-surface-container-low flex items-center gap-2.5" onclick="setStage('Offer', 'bg-status-offer', 'text-status-offer')" type="button">
+<span class="w-2 h-2 rounded-full bg-status-offer"></span> Offer
+              </button>
+</div>
+</div>
+</div>
+<!-- Metadata Grid (4 clean columns with subtle top/bottom hairlines) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-5 border-y border-line">
+<div class="space-y-1.5">
+<div class="text-text-caption font-text-caption text-muted uppercase">JOB TYPE</div>
+<div class="flex items-center gap-2 text-text-body-medium font-text-body-medium text-ink">
+<span class="material-symbols-outlined text-[18px] text-muted">work</span>
+<span>INTERNSHIP</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-text-caption font-text-caption text-muted uppercase">LOCATION</div>
+<div class="flex items-center gap-2 text-text-body-medium font-text-body-medium text-ink">
+<span class="material-symbols-outlined text-[18px] text-muted">location_on</span>
+<span>Mountain View, CA (Remote)</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-text-caption font-text-caption text-muted uppercase">APPLIED DATE</div>
+<div class="flex items-center gap-2 text-text-body-medium font-text-body-medium text-ink">
+<span class="material-symbols-outlined text-[18px] text-muted">calendar_today</span>
+<span>Nov 18, 2026</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="text-text-caption font-text-caption text-muted uppercase">DEADLINE</div>
+<div class="flex items-center gap-2 text-text-body-medium font-text-body-medium text-status-rejected">
+<span class="material-symbols-outlined text-[18px] text-status-rejected">schedule</span>
+<span>Dec 2, 2026</span>
+</div>
+</div>
+</div>
+<!-- Application Notes Section -->
+<div class="space-y-2">
+<div class="text-text-caption font-text-caption text-muted uppercase">APPLICATION NOTES</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-line text-text-body font-text-body text-ink leading-relaxed">
+            Applied for Jira &amp; Confluence platform reliability. Emphasized Docker, Kubernetes, and Golang.
+          </div>
+</div>
+</section>
+<!-- 3. Logical Two-Column Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left/Main Column: Application Timeline & Status History -->
+<section class="lg:col-span-7 bg-surface border border-line rounded-xl shadow-card p-6 space-y-6">
+<div class="flex items-center justify-between pb-4 border-b border-line">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-brand-600">history</span>
+<h2 class="text-text-title font-text-title text-ink">Application Timeline &amp; Status History</h2>
+</div>
+</div>
+<!-- Vertical Timeline -->
+<div class="relative pl-6 space-y-6">
+<!-- Vertical Hairline -->
+<div class="absolute left-[7px] top-2 bottom-2 w-px bg-line"></div>
+<!-- Timeline Entry -->
+<div class="relative">
+<!-- Indigo Node Dot -->
+<span class="absolute -left-6 top-1.5 w-3.5 h-3.5 rounded-full bg-brand-600 ring-4 ring-brand-50"></span>
+<div class="space-y-2.5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-50 text-status-applied text-text-caption font-text-caption border border-brand-200">
+                    APPLIED
+                  </span>
+<span class="text-text-caption font-text-caption text-muted tracking-normal">Nov 22, 2026, 09:33 PM</span>
+</div>
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-line text-text-body font-text-body text-ink">
+                  Applied for Jira &amp; Confluence platform reliability. Emphasized Docker, Kubernetes, and Golang.
+                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Application Reminders & Alerts -->
+<section class="lg:col-span-5 bg-surface border border-line rounded-xl shadow-card p-6 space-y-5">
+<div class="flex items-center justify-between pb-4 border-b border-line">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[20px] text-brand-600">notifications_active</span>
+<h2 class="text-text-title font-text-title text-ink">Application Reminders &amp; Alerts</h2>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line bg-surface hover:bg-surface-container-low text-brand-600 text-text-caption font-text-caption tracking-normal transition-colors" onclick="showToast('Add Reminder modal opened')" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Add Reminder</span>
+</button>
+</div>
+<!-- Linked Reminder Item -->
+<div class="p-4 rounded-xl border border-line bg-surface-container-low/60 space-y-3 transition-all" id="reminderCard">
+<div class="flex items-start justify-between gap-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-error-container/60 text-status-rejected text-text-caption font-text-caption">
+                DEADLINE
+              </span>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-line bg-surface hover:bg-brand-50 hover:border-brand-200 hover:text-brand-600 text-ink text-text-caption font-text-caption tracking-normal transition-colors" id="markDoneBtn" onclick="toggleReminderDone()" type="button">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>Mark Done</span>
+</button>
+</div>
+<div class="space-y-1">
+<p class="text-text-body-medium font-text-body-medium text-ink" id="reminderTitle">
+                Deadline approaching: Atlassian - Site Reliability Engineering Intern
+              </p>
+<div class="flex items-center gap-1.5 text-text-caption font-text-caption text-muted tracking-normal">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span>Dec 1, 2026, 02:30 PM</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Subtle Toast Notification -->
+<div class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-ink text-on-primary text-text-body-medium font-text-body-medium shadow-overlay flex items-center gap-2.5" id="toast">
+<span class="material-symbols-outlined text-[18px] text-brand-200">info</span>
+<span id="toastMessage">Action triggered</span>
+</div>
+<script>
+    function toggleStageMenu() {
+      const menu = document.getElementById('stageMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function setStage(label, dotClass, textClass) {
+      document.getElementById('statusLabel').textContent = label;
+      const dot = document.getElementById('statusDot');
+      dot.className = 'w-2 h-2 rounded-full ' + dotClass;
+      const btn = document.getElementById('statusDropdownBtn');
+      btn.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-text-body-medium font-text-body-medium hover:bg-brand-100 transition-colors ' + textClass;
+      document.getElementById('stageMenu').classList.add('hidden');
+      showToast('Stage updated to ' + label);
+    }
+
+    function toggleReminderDone() {
+      const card = document.getElementById('reminderCard');
+      const title = document.getElementById('reminderTitle');
+      const btn = document.getElementById('markDoneBtn');
+      const isDone = card.dataset.done === 'true';
+
+      if (!isDone) {
+        card.dataset.done = 'true';
+        card.classList.add('opacity-60');
+        title.classList.add('line-through');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">undo</span><span>Completed</span>';
+        showToast('Reminder marked as done');
+      } else {
+        card.dataset.done = 'false';
+        card.classList.remove('opacity-60');
+        title.classList.remove('line-through');
+        btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">check_circle</span><span>Mark Done</span>';
+        showToast('Reminder reopened');
+      }
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('stageMenu');
+      const btn = document.getElementById('statusDropdownBtn');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+  </script>
+</body></html>
