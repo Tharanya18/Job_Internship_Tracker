@@ -3,11 +3,17 @@ import {
   Application,
   ApplicationHistory,
   ApplicationStatus,
+  ApproveEmailRequest,
+  ApproveEmailResponse,
   ConversionRates,
   CreateApplicationRequest,
   CreateReminderRequest,
+  DetectedEmail,
+  EmailReviewStatus,
   FollowUpRequest,
   FollowUpResponse,
+  GmailConnectionResponse,
+  GmailSyncResultResponse,
   JobParseResponse,
   JobType,
   MonthlyTrend,
@@ -150,6 +156,51 @@ export const trackerService = {
 
   async generateFollowUp(request: FollowUpRequest): Promise<FollowUpResponse> {
     const response = await trackerClient.post<FollowUpResponse>('/api/ai/generate-followup', request);
+    return response.data;
+  },
+
+  // Gmail OAuth, Sync & Approval Workflow
+  async getGmailStatus(): Promise<GmailConnectionResponse> {
+    const response = await trackerClient.get<GmailConnectionResponse>('/api/gmail/sync/status');
+    return response.data;
+  },
+
+  async getGmailOAuthUrl(): Promise<{ url: string }> {
+    const response = await trackerClient.get<{ url: string }>('/api/gmail/oauth/url');
+    return response.data;
+  },
+
+  async disconnectGmail(purgePending = true): Promise<GmailConnectionResponse> {
+    const response = await trackerClient.delete<GmailConnectionResponse>('/api/gmail/connection', {
+      params: { purgePending },
+    });
+    return response.data;
+  },
+
+  async syncGmail(): Promise<GmailSyncResultResponse> {
+    const response = await trackerClient.post<GmailSyncResultResponse>('/api/gmail/sync');
+    return response.data;
+  },
+
+  async getGmailDetections(status?: EmailReviewStatus): Promise<DetectedEmail[]> {
+    const response = await trackerClient.get<DetectedEmail[]>('/api/gmail/detections', {
+      params: status ? { status } : undefined,
+    });
+    return response.data;
+  },
+
+  async approveGmailDetection(id: string, request: ApproveEmailRequest): Promise<ApproveEmailResponse> {
+    const response = await trackerClient.post<ApproveEmailResponse>(`/api/gmail/detections/${id}/approve`, request);
+    return response.data;
+  },
+
+  async dismissGmailDetection(id: string): Promise<DetectedEmail> {
+    const response = await trackerClient.post<DetectedEmail>(`/api/gmail/detections/${id}/dismiss`);
+    return response.data;
+  },
+
+  async getApplicationGmailMessages(applicationId: string): Promise<DetectedEmail[]> {
+    const response = await trackerClient.get<DetectedEmail[]>(`/api/gmail/applications/${applicationId}/messages`);
     return response.data;
   },
 };

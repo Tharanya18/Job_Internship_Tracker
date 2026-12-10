@@ -2,11 +2,13 @@ package com.smarttracker.tracker.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.smarttracker.tracker.dto.EmailExtractionResult;
 import com.smarttracker.tracker.dto.FollowUpRequest;
 import com.smarttracker.tracker.dto.FollowUpResponse;
 import com.smarttracker.tracker.dto.JobParseResponse;
 import com.smarttracker.tracker.exception.ResourceNotFoundException;
 import com.smarttracker.tracker.model.Application;
+import com.smarttracker.tracker.model.EmailEventType;
 import com.smarttracker.tracker.model.JobType;
 import com.smarttracker.tracker.repository.ApplicationRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +20,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.*;
 
 @Service
@@ -35,10 +39,14 @@ public class GeminiService {
     private final HeuristicJobParser heuristicJobParser;
     private final ApplicationRepository applicationRepository;
     private final ObjectMapper objectMapper;
-    private final RestTemplate restTemplate = new RestTemplateBuilder()
+    private RestTemplate restTemplate = new RestTemplateBuilder()
             .setConnectTimeout(Duration.ofSeconds(5))
             .setReadTimeout(Duration.ofSeconds(10))
             .build();
+
+    public void setRestTemplateForTest(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
 
     /**
      * Parses unstructured job postings into structured entities (REQ-7, REQ-8, REQ-9).
@@ -142,7 +150,7 @@ public class GeminiService {
             }
         } catch (Exception e) {
             log.warn("Gemini API call failed ({}: {}). Falling back to heuristic parser (REQ-9).",
-                    e.getClass().getSimpleName(), e.getMessage());
+                    e.getClass().getSimpleName(), sanitizeErrorMessage(e.getMessage()));
         }
 
         // Graceful degradation fallback on any error
@@ -199,7 +207,8 @@ public class GeminiService {
                     }
                 }
             } catch (Exception e) {
-                log.warn("Gemini follow-up generation failed: {}. Generating template fallback.", e.getMessage());
+                log.warn("Gemini follow-up generation failed: {}. Generating template fallback.",
+                        sanitizeErrorMessage(e.getMessage()));
             }
         }
 
@@ -249,5 +258,126 @@ public class GeminiService {
                 .body(body)
                 .fallback(true)
                 .build();
+    }
+
+    /**
+     * Classifies an email and extracts structured job-application details via Gemini AI,
+     * falling back to heuristic parsing whenever Gemini is unconfigured or fails.
+     */
+    public EmailExtractionResult extractJobEmailEvent(
+            String fromEmail,
+            String subject,
+            String bodyText,
+            Instant receivedAt
+    ) {
+        String safeBody = bodyText != null ? bodyText : "";
+        if (safeBody.length() > 3500) {
+            safeBody = safeBody.substring(0, 3500);
+        }
+
+        if (apiKey == null || apiKey.isBlank()) {
+            log.info("No Gemini API key configured. Using heuristic fallback for email classification.");
+            return heuristicJobParser.parseJobEmail(fromEmail, subject, safeBody, receivedAt);
+        }
+
+        try {
+            String fallbackEmailDate = (receivedAt != null
+                    ? LocalDate.ofInstant(receivedAt, ZoneOffset.UTC)
+                    : LocalDate.now(ZoneOffset.UTC)).toString();
+
+            String prompt = "You classify candidate job-application emails into structured JSON.\n" +
+                    "Return valid JSON matching this exact schema:\n" +
+                    "{\n" +
+                    "  \"isJobRelated\": boolean,\n" +
+                    "  \"confidence\": number (0.0 to 1.0),\n" +
+                    "  \"eventType\": \"APPLICATION_CONFIRMATION\" | \"ASSESSMENT\" | \"INTERVIEW\" | \"OFFER\" | \"REJECTION\" | null,\n" +
+                    "  \"companyName\": string or null,\n" +
+                    "  \"jobRole\": string or null,\n" +
+                    "  \"emailDate\": \"YYYY-MM-DD\",\n" +
+                    "  \"deadline\": \"YYYY-MM-DD\" or null,\n" +
+                    "  \"summaryNotes\": string (max 200 chars, factual summary, no raw PII)\n" +
+                    "}\n\n" +
+                    "Rules:\n" +
+                    "- Set isJobRelated=false for promotional emails, marketing newsletters, job recommendation digests/alerts, account verification codes, or unrelated emails.\n" +
+                    "- Only classify transactional emails directly tied to an application submitted by or sent to the candidate.\n\n" +
+                    "From: " + (fromEmail != null ? fromEmail : "") + "\n" +
+                    "Date: " + fallbackEmailDate + "\n" +
+                    "Subject: " + (subject != null ? subject : "") + "\n" +
+                    "Excerpt:\n" + safeBody;
+
+            Map<String, Object> requestPayload = Map.of(
+                    "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
+                    "generationConfig", Map.of("response_mime_type", "application/json", "temperature", 0.1)
+            );
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(requestPayload, headers);
+
+            String requestUrl = apiUrl + (apiUrl.contains("?") ? "&" : "?") + "key=" + apiKey;
+            ResponseEntity<String> response = restTemplate.exchange(requestUrl, HttpMethod.POST, entity, String.class);
+
+            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                JsonNode root = objectMapper.readTree(response.getBody());
+                JsonNode candidateText = root.path("candidates").path(0).path("content").path("parts").path(0).path("text");
+                if (!candidateText.isMissingNode() && candidateText.isTextual()) {
+                    JsonNode parsed = objectMapper.readTree(candidateText.asText());
+
+                    boolean isJobRelated = parsed.path("isJobRelated").asBoolean(false);
+                    double confidence = parsed.path("confidence").asDouble(0.0);
+
+                    EmailEventType eventType = null;
+                    if (parsed.path("eventType").isTextual()) {
+                        try {
+                            eventType = EmailEventType.valueOf(parsed.path("eventType").asText().trim().toUpperCase());
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    }
+
+                    LocalDate emailDate = LocalDate.parse(fallbackEmailDate);
+                    if (parsed.path("emailDate").isTextual()) {
+                        try {
+                            emailDate = LocalDate.parse(parsed.path("emailDate").asText().trim());
+                        } catch (Exception ignored) {
+                        }
+                    }
+
+                    LocalDate deadline = null;
+                    if (parsed.path("deadline").isTextual()) {
+                        try {
+                            deadline = LocalDate.parse(parsed.path("deadline").asText().trim());
+                        } catch (Exception ignored) {
+                        }
+                    }
+
+                    String summary = parsed.path("summaryNotes").isTextual() ? parsed.path("summaryNotes").asText().trim() : null;
+                    if (summary != null && summary.length() > 240) {
+                        summary = summary.substring(0, 240);
+                    }
+
+                    return EmailExtractionResult.builder()
+                            .jobRelated(isJobRelated && eventType != null)
+                            .confidence(confidence)
+                            .eventType(eventType)
+                            .companyName(parsed.path("companyName").isTextual() ? parsed.path("companyName").asText().trim() : null)
+                            .jobRole(parsed.path("jobRole").isTextual() ? parsed.path("jobRole").asText().trim() : null)
+                            .emailDate(emailDate)
+                            .deadline(deadline)
+                            .summaryNotes(summary)
+                            .fallback(false)
+                            .build();
+                }
+            }
+        } catch (Exception e) {
+            log.warn("Gemini email extraction failed ({}: {}). Falling back to heuristic email parser.",
+                    e.getClass().getSimpleName(), sanitizeErrorMessage(e.getMessage()));
+        }
+
+        return heuristicJobParser.parseJobEmail(fromEmail, subject, safeBody, receivedAt);
+    }
+
+    private String sanitizeErrorMessage(String message) {
+        if (message == null) return "unknown";
+        return message.replaceAll("(?i)(key=)[^&\\s\"']+", "$1[REDACTED]");
     }
 }

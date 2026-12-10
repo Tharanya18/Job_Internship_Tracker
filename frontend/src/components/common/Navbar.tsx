@@ -6,6 +6,7 @@ import {
   FileText,
   Calendar,
   BarChart3,
+  Mail,
   LogOut,
   Menu,
   X,
@@ -26,11 +27,12 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [appCount, setAppCount] = useState<number | null>(null);
+  const [gmailPendingCount, setGmailPendingCount] = useState<number | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     let mounted = true;
-    const fetchCount = () => {
+    const fetchAppCount = () => {
       trackerService
         .getApplications()
         .then((apps) => {
@@ -40,11 +42,24 @@ export const Navbar: React.FC = () => {
           /* non-blocking badge count */
         });
     };
-    fetchCount();
-    window.addEventListener('applications:updated', fetchCount);
+    const fetchGmailCount = () => {
+      trackerService
+        .getGmailStatus()
+        .then((status) => {
+          if (mounted) setGmailPendingCount(status.pendingCount ?? 0);
+        })
+        .catch(() => {
+          /* non-blocking badge count */
+        });
+    };
+    fetchAppCount();
+    fetchGmailCount();
+    window.addEventListener('applications:updated', fetchAppCount);
+    window.addEventListener('gmail:updated', fetchGmailCount);
     return () => {
       mounted = false;
-      window.removeEventListener('applications:updated', fetchCount);
+      window.removeEventListener('applications:updated', fetchAppCount);
+      window.removeEventListener('gmail:updated', fetchGmailCount);
     };
   }, [location.pathname]);
 
@@ -62,6 +77,12 @@ export const Navbar: React.FC = () => {
     { name: 'Applications', path: '/applications', icon: FileText, count: appCount },
     { name: 'Reminders', path: '/reminders', icon: Calendar },
     { name: 'Analytics', path: '/analytics', icon: BarChart3 },
+    {
+      name: 'Gmail Sync',
+      path: '/gmail',
+      icon: Mail,
+      count: gmailPendingCount && gmailPendingCount > 0 ? gmailPendingCount : null,
+    },
   ];
 
   const isLinkActive = (path: string) =>

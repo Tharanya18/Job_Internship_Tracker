@@ -10,6 +10,7 @@ import { ApplicationDetails } from './pages/ApplicationDetails';
 import { Dashboard } from './pages/Dashboard';
 import { Analytics } from './pages/Analytics';
 import { Reminders } from './pages/Reminders';
+import { GmailSync } from './pages/GmailSync';
 import { ToastProvider } from './components/ui';
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/applications/:id" element={<ApplicationDetails />} />
               <Route path="/reminders" element={<Reminders />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="/gmail" element={<GmailSync />} />
             </Route>
 
             {/* Fallback */}

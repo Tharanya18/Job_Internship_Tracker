@@ -179,3 +179,74 @@ export interface FollowUpResponse {
   body: string;
   fallback: boolean;
 }
+
+export type GmailConnectionStatus = 'CONNECTED' | 'REAUTH_REQUIRED' | 'DISCONNECTED';
+
+export type EmailEventType =
+  | 'APPLICATION_CONFIRMATION'
+  | 'ASSESSMENT'
+  | 'INTERVIEW'
+  | 'OFFER'
+  | 'REJECTION';
+
+export type EmailReviewStatus = 'PENDING' | 'APPROVED' | 'DISMISSED';
+
+export interface GmailConnectionResponse {
+  configured: boolean;
+  connected: boolean;
+  status: GmailConnectionStatus;
+  gmailAddress?: string;
+  lastSyncedAt?: string;
+  pendingCount: number;
+  statusMessage?: string;
+}
+
+export interface GmailSyncResultResponse {
+  fetchedMessages: number;
+  skippedDuplicates: number;
+  ignoredNonJob: number;
+  newlyDetected: number;
+  totalPending: number;
+  syncedAt: string;
+  message: string;
+}
+
+export interface DetectedEmail {
+  id: string;
+  gmailMessageId: string;
+  gmailThreadId?: string;
+  fromEmail: string;
+  subject: string;
+  emailDate: string;
+  snippet?: string;
+  eventType: EmailEventType;
+  suggestedStatus: ApplicationStatus;
+  confidence?: number;
+  companyName?: string;
+  jobRole?: string;
+  extractedDeadline?: string;
+  summaryNotes?: string;
+  reviewStatus: EmailReviewStatus;
+  matchedApplicationId?: string;
+  matchedApplicationSummary?: string;
+  linkedApplicationId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ApproveEmailRequest {
+  action: 'CREATE_NEW' | 'UPDATE_EXISTING';
+  targetApplicationId?: string;
+  companyName?: string;
+  jobRole?: string;
+  status?: ApplicationStatus;
+  deadline?: string;
+  notes?: string;
+  allowDuplicate?: boolean;
+}
+
+export interface ApproveEmailResponse {
+  detection: DetectedEmail;
+  application: Application;
+  message: string;
+}

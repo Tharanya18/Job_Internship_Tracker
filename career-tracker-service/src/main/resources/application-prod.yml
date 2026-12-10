@@ -1,0 +1,24 @@
+server:
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+gmail:
+  crypto:
+    require-dedicated-key: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+logging:
+  level:
+    com.smarttracker.tracker: INFO
+    org.springframework.data.mongodb: INFO
+    org.springframework.security: WARN

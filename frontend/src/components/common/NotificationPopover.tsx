@@ -39,7 +39,11 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
   useEffect(() => {
     loadNotifications();
     const interval = setInterval(loadNotifications, 30000);
-    return () => clearInterval(interval);
+    window.addEventListener('gmail:updated', loadNotifications);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('gmail:updated', loadNotifications);
+    };
   }, []);
 
   const updatePosition = () => {
@@ -235,6 +239,16 @@ export const NotificationPopover: React.FC<NotificationPopoverProps> = ({
                             className="font-medium text-brand-600 hover:text-brand-700 flex items-center gap-0.5 transition-colors"
                           >
                             View App
+                            <ExternalLink className="w-3 h-3" />
+                          </Link>
+                        )}
+                        {!n.applicationId && n.reminderId === 'gmail-sync-review' && (
+                          <Link
+                            to="/gmail"
+                            onClick={() => setIsOpen(false)}
+                            className="font-medium text-brand-600 hover:text-brand-700 flex items-center gap-0.5 transition-colors"
+                          >
+                            Review Emails
                             <ExternalLink className="w-3 h-3" />
                           </Link>
                         )}

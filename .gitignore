@@ -22,8 +22,10 @@ dist-ssr/
 
 # Environment & Secrets (Crucial: Never commit actual API keys or credentials)
 .env
+.env.prod
 .env*.local
 !.env.example
+!.env.prod.example
 
 # IDE & Editor files
 .vscode/
